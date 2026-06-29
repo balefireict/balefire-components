@@ -2,16 +2,14 @@
  * balefireict/component-gallery-grid - ACF image gallery grid + lightbox.
  *
  * Source: [bma_gallery_grid] reads an ACF Gallery field (default
- * acffg_gallery_grid) and renders a CSS-grid of thumbnails that open in
- * fslightbox. fslightbox JS is enqueued ONLY when the shortcode renders
- * (wp_enqueue_script in render()), so it never loads on non-gallery pages.
- *
- * fslightbox (banthagroup fork, v3.7.5) is self-contained: the JS bundle
- * injects its own CSS at runtime, so there is no separate .min.css to load.
+ * acffg_gallery_grid) and renders a CSS-grid of thumbnails that open in the
+ * consumer theme's vanilla <dialog> lightbox (window.vmgLightbox). This
+ * component ships no lightbox JS or CSS of its own — only the [data-lightbox]
+ * anchors; the lightbox chrome is styled by the theme (resources/css/lightbox.css).
  *
  * Markup:
  *   <div class="gallery-grid" style="--gallery-grid-cols:3">
- *     <a class="gallery-grid__item" href="full.jpg" data-fslightbox="gallery-grid-123-1">
+ *     <a class="gallery-grid__item" href="full.jpg" data-lightbox="gallery-grid-123-1">
  *       <img src="thumb.jpg" alt="..." loading="lazy" />
  *     </a>
  *   </div>

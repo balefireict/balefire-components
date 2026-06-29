@@ -2,9 +2,10 @@
 /**
  * balefireict/component-gallery-grid - bootstrap.
  *
- * Registers the [bma_gallery_grid] shortcode, the fslightbox script (enqueued
- * only when the shortcode renders), and the component ACF field-group JSON
- * path (guarded by BALEFIRE_COMPONENTS_LOAD_ACF_JSON).
+ * Registers the [bma_gallery_grid] shortcode and the component ACF field-group
+ * JSON path (guarded by BALEFIRE_COMPONENTS_LOAD_ACF_JSON). The lightbox is
+ * provided by the consumer theme (window.vmgLightbox) — no script is registered
+ * here; the markup just emits [data-lightbox] anchors.
  *
  * @package Balefire\Component\GalleryGrid
  */
@@ -27,19 +28,6 @@ if ( ! function_exists( 'bma_gallery_grid_shortcode' ) ) {
 
 $bma_gallery_grid_boot = static function (): void {
 	\Balefire\Component\GalleryGrid\GalleryGrid::register();
-
-	// Register the fslightbox script so render() can enqueue it on demand.
-	// in_footer = true: fslightbox scans <a data-fslightbox> at load time, so
-	// it must run AFTER the gallery markup is in the DOM (footer).
-	if ( ! wp_script_is( 'bma-fslightbox', 'registered' ) ) {
-		wp_register_script(
-			'bma-fslightbox',
-			\Balefire\Component\GalleryGrid\GalleryGrid::fslightboxUrl(),
-			array(),
-			'3.7.5',
-			true
-		);
-	}
 
 	// Component ACF field-group JSON (soft: honours the opt-out constant).
 	if ( ! \defined( 'BALEFIRE_COMPONENTS_LOAD_ACF_JSON' ) || \constant( 'BALEFIRE_COMPONENTS_LOAD_ACF_JSON' ) ) {

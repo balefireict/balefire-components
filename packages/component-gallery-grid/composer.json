@@ -1,6 +1,6 @@
 {
     "name": "balefireict/component-gallery-grid",
-    "description": "BMA Gallery Grid - ACF-gallery-driven responsive image grid with fslightbox lightbox. Straight shortcode [bma_gallery_grid]. fslightbox JS enqueued only when the shortcode renders. Owns its own grid CSS (CSS grid, default 3 cols / 10px gap).",
+    "description": "BMA Gallery Grid - ACF-gallery-driven responsive image grid with a vanilla lightbox. Straight shortcode [bma_gallery_grid]. Emits [data-lightbox] anchors for the theme's window.vmgLightbox; ships no lightbox JS of its own. Owns its own grid CSS (CSS grid, default 3 cols / 10px gap).",
     "type": "library",
     "license": "MIT",
     "require": {

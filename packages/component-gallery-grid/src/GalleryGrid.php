@@ -5,10 +5,14 @@
  * [bma_gallery_grid field="acffg_gallery_grid" columns="3" size="medium"]
  *
  * Reads an ACF Gallery field from the current post and renders a CSS-grid of
- * thumbnails. By default each thumbnail opens full-size in fslightbox; setting
+ * thumbnails. By default each thumbnail opens full-size in the lightbox; setting
  * the acffg_gallery_grid_disable_lightbox ACF toggle (or disable_lightbox="1"
- * shortcode attr) renders plain images and skips the fslightbox enqueue
+ * shortcode attr) renders plain images and skips the [data-lightbox] hooks
  * entirely — for small source images (e.g. 640x480 fleet photos).
+ *
+ * The lightbox itself is the consumer theme's vanilla <dialog> (window.vmgLightbox,
+ * bundled in the theme's main.js). This component only emits [data-lightbox]
+ * anchors — it ships no lightbox JS of its own.
  *
  * @package Balefire\Component\GalleryGrid
  */
@@ -29,22 +33,6 @@ final class GalleryGrid {
 	 */
 	public static function register(): void {
 		add_shortcode( 'bma_gallery_grid', 'bma_gallery_grid_shortcode' );
-	}
-
-	/**
-	 * Resolve the web URL to the bundled fslightbox.min.js.
-	 *
-	 * Uses content_url() so the path resolves to the Composer vendor dir
-	 * (wp-content/vendor/balefireict/component-gallery-grid/src/assets/),
-	 * which is web-accessible both for symlinked local dev and committed-vendor
-	 * prod deploys.
-	 *
-	 * @return string
-	 */
-	public static function fslightboxUrl(): string {
-		// set_url_scheme() matches the page protocol so an https page never
-		// loads an http script (mixed-content block).
-		return set_url_scheme( content_url( '/vendor/balefireict/component-gallery-grid/src/assets/fslightbox.min.js' ) );
 	}
 
 	/**
@@ -111,16 +99,12 @@ final class GalleryGrid {
 		// Lightbox: an explicit shortcode attr wins; otherwise read the ACF
 		// toggle (acffg_gallery_grid_disable_lightbox) on the current post.
 		// When disabled (e.g. small 640x480 fleet images), render plain images
-		// and skip the fslightbox enqueue entirely.
+		// and skip the [data-lightbox] hooks entirely. The lightbox JS itself
+		// is theme-provided (window.vmgLightbox) — nothing to enqueue here.
 		$dl_attr          = strtolower( trim( (string) self::attr( $atts, 'disable_lightbox' ) ) );
 		$disable_lightbox = '' !== $dl_attr
 			? in_array( $dl_attr, array( '1', 'true', 'yes', 'on' ), true )
 			: (bool) get_field( 'acffg_gallery_grid_disable_lightbox', $post_id );
-
-		// Enqueue fslightbox only when the lightbox is enabled.
-		if ( ! $disable_lightbox ) {
-			wp_enqueue_script( 'bma-fslightbox' );
-		}
 
 		// Unique lightbox group per shortcode instance so galleries don't merge.
 		static $instance = 0;
@@ -148,7 +132,7 @@ final class GalleryGrid {
 						<img src="<?php echo esc_url( $thumb ); ?>" alt="<?php echo esc_attr( $alt ); ?>" loading="lazy" decoding="async" />
 					</figure>
 				<?php else : ?>
-					<a class="gallery-grid__item" href="<?php echo esc_url( $full ); ?>" data-fslightbox="<?php echo esc_attr( $group ); ?>">
+					<a class="gallery-grid__item" href="<?php echo esc_url( $full ); ?>" data-lightbox="<?php echo esc_attr( $group ); ?>">
 						<img src="<?php echo esc_url( $thumb ); ?>" alt="<?php echo esc_attr( $alt ); ?>" loading="lazy" decoding="async" />
 					</a>
 				<?php endif; ?>
@@ -203,7 +187,7 @@ final class GalleryGrid {
 				'name'        => __( 'Gallery Grid', 'balefire' ),
 				'base'        => 'bma_gallery_grid',
 				'category'    => __( 'Custom Elements', 'balefire' ),
-				'description' => __( 'BMA — ACF image gallery grid with fslightbox lightbox. Reads the acffg_gallery_grid field.', 'balefire' ),
+				'description' => __( 'BMA — ACF image gallery grid with a vanilla lightbox. Reads the acffg_gallery_grid field.', 'balefire' ),
 				'icon'        => 'vc_icon-vc-media-grid',
 				'params'      => array(
 					array(
@@ -244,7 +228,7 @@ final class GalleryGrid {
 						),
 						'std'         => '',
 						'admin_label' => true,
-						'description' => __( 'Skip the lightbox for this element. Auto falls back to the page\'s Disable Lightbox toggle (acffg_gallery_grid_disable_lightbox); Yes forces it off (no lightbox script); No forces it on. Hand-writing the shortcode also works: [bma_gallery_grid disable_lightbox="true"].', 'balefire' ),
+						'description' => __( 'Skip the lightbox for this element. Auto falls back to the page\'s Disable Lightbox toggle (acffg_gallery_grid_disable_lightbox); Yes forces it off (plain images, no lightbox hooks); No forces it on. Hand-writing the shortcode also works: [bma_gallery_grid disable_lightbox="true"].', 'balefire' ),
 					),
 					array(
 						'type'        => 'textfield',

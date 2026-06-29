@@ -8,7 +8,7 @@
             "name": "acffg_gallery_grid",
             "aria-label": "",
             "type": "gallery",
-            "instructions": "Select the images for this gallery grid. Each image opens full-size in a lightbox (fslightbox) when clicked. Used by the [bma_gallery_grid] shortcode.",
+            "instructions": "Select the images for this gallery grid. Each image opens full-size in a lightbox when clicked. Used by the [bma_gallery_grid] shortcode.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -39,7 +39,7 @@
             "name": "acffg_gallery_grid_disable_lightbox",
             "aria-label": "",
             "type": "true_false",
-            "instructions": "Show thumbnails only \u2014 no click-to-zoom lightbox, and the fslightbox script is not loaded on this page. Use this for small source images (e.g. 640x480 fleet photos) where a lightbox adds nothing. Can be overridden per-element via the shortcode's disable_lightbox attribute.",
+            "instructions": "Show thumbnails only \u2014 no click-to-zoom lightbox on this page. Use this for small source images (e.g. 640x480 fleet photos) where a lightbox adds nothing. Can be overridden per-element via the shortcode's disable_lightbox attribute.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -74,7 +74,7 @@
     "instruction_placement": "label",
     "hide_on_screen": "",
     "active": true,
-    "description": "ACF Gallery field consumed by the [bma_gallery_grid] component shortcode (component-gallery-grid). Renders a responsive image grid with a fslightbox lightbox.",
+    "description": "ACF Gallery field consumed by the [bma_gallery_grid] component shortcode (component-gallery-grid). Renders a responsive image grid with a vanilla lightbox.",
     "show_in_rest": 0,
     "display_title": "",
     "allow_ai_access": false,

@@ -29,12 +29,12 @@
  * caches (WPE, Cloudflare) can hold the page forever — reviews stay fresh.
  * Slide count is hard-capped at MAX_REVIEWS (12) per fetch.
  *
- * Requires htmx AND fslightbox on window (the consumer theme provides both
- * globally — the vmg theme bundles them via main.js). The "Read full review"
- * button opens the full review in fslightbox using a custom DOM-node source
- * built client-side from the slide's own content (the free fslightbox build
- * can't render iframe/HTML-string sources). Carousel JS itself ships inline.
- * src/style.css is auto-imported by the consumer theme's Vite pipeline.
+ * Requires htmx AND a lightbox on window (the consumer theme provides both
+ * globally — the vmg theme bundles them via main.js: htmx + window.vmgLightbox,
+ * our vanilla <dialog> lightbox). The "Read full review" button calls
+ * window.vmgLightbox.openNode() with a DOM card built client-side from the
+ * slide's own content. Carousel JS itself ships inline. src/style.css is
+ * auto-imported by the consumer theme's Vite pipeline.
  *
  * @package Balefire\Component\ReviewsSlider
  */
@@ -359,19 +359,17 @@ final class ReviewsSlider {
 				return card;
 			}
 
-			// fslightbox's free build can't render iframe/HTML-string sources
-			// (Pro only), but it DOES render a custom DOM-node source. Open one
-			// per click. If fslightbox is unavailable, let the link fall through
-			// to its href (the standalone review page).
+			// Open the full review in the theme's vanilla <dialog> lightbox
+			// (window.vmgLightbox.openNode), passing the DOM card we built from
+			// the slide. If the lightbox is unavailable (theme didn't bundle it),
+			// let the link fall through to its href (the standalone review page).
 			document.addEventListener('click', function (e) {
 				var link = e.target.closest ? e.target.closest('.reviews-slide__more') : null;
 				if (!link) { return; }
 				var slide = link.closest('.reviews-slide');
-				if (!slide || typeof window.FsLightbox !== 'function') { return; }
+				if (!slide || !window.vmgLightbox || typeof window.vmgLightbox.openNode !== 'function') { return; }
 				e.preventDefault();
-				var lb = new window.FsLightbox();
-				lb.props.sources = [buildReviewCard(slide)];
-				lb.open();
+				window.vmgLightbox.openNode(buildReviewCard(slide));
 			});
 
 			if (document.readyState === 'loading') {

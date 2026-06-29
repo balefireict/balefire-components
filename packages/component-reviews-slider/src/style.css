@@ -100,7 +100,7 @@
     letter-spacing: 0.01em;
     color: #fff;
     /* Truncate long quotes to five lines with an ellipsis; the full text
-       opens in the fslightbox iframe via the "Read full review" trigger. */
+       opens in the lightbox via the "Read full review" trigger. */
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 5;
@@ -108,7 +108,7 @@
     overflow: hidden;
 }
 
-/* "Read full review" — fslightbox iframe trigger. Hidden until JS flags the
+/* "Read full review" — lightbox trigger. Hidden until JS flags the
    slide as clamped (the quote actually overflows), so short reviews stay clean. */
 .reviews-slide__more {
     display: none;
@@ -136,8 +136,8 @@
     color: #fff;
 }
 
-/* Full-review card rendered as a custom fslightbox source (built client-side
-   from the slide). Lives outside .reviews-slider in the lightbox container. */
+/* Full-review card opened via window.vmgLightbox.openNode (built client-side
+   from the slide). Lives inside the theme's <dialog> lightbox stage. */
 .reviews-lightbox {
     box-sizing: border-box;
     width: min(640px, 90vw);

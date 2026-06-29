@@ -1,9 +1,9 @@
 # component-gallery-grid
 
-BMA Gallery Grid — an ACF-gallery-driven responsive image grid with a
-fslightbox lightbox. A straight (non-container) shortcode reads an ACF Gallery
-field and renders a CSS-grid of thumbnails; clicking a thumbnail opens the
-full-size image in a lightbox.
+BMA Gallery Grid — an ACF-gallery-driven responsive image grid with a vanilla
+lightbox. A straight (non-container) shortcode reads an ACF Gallery field and
+renders a CSS-grid of thumbnails; clicking a thumbnail opens the full-size
+image in a lightbox.
 
 ## Shortcode
 
@@ -26,19 +26,15 @@ post. All attributes optional:
 [bma_gallery_grid field="custom_gallery" columns="4" size="large"]
 ```
 
-## Asset loading (conditional enqueue)
+## Lightbox (theme-provided)
 
-fslightbox (banthagroup fork, v3.7.5) is bundled at
-`src/assets/fslightbox.min.js`. The script is **registered** in the bootstrap
-and **enqueued only inside `render()`** — so the ~32 KB JS loads exclusively on
-pages where the gallery shortcode is present. fslightbox self-injects its own
-CSS inside the JS bundle, so there is no separate `.min.css`.
-
-The script URL is resolved via `content_url()` to
-`wp-content/vendor/balefireict/component-gallery-grid/src/assets/fslightbox.min.js`,
-which is web-accessible both for symlinked local dev and committed-vendor prod
-deploys. It loads in the footer (`in_footer = true`) so fslightbox's DOM scan
-of `<a data-fslightbox>` runs after the gallery markup exists.
+This component ships **no lightbox JS of its own**. Thumbnails are rendered as
+`<a href="full.jpg" data-lightbox="group">` anchors, and the consumer theme's
+vanilla `<dialog>` lightbox (`window.vmgLightbox`, bundled in the theme's
+`main.js`) picks them up via a delegated `[data-lightbox]` click handler —
+grouping anchors that share a `data-lightbox` value into one gallery with
+prev/next. The lightbox chrome is styled by the theme
+(`resources/css/lightbox.css`), so there's nothing to enqueue here.
 
 ## ACF field group
 
@@ -55,7 +51,7 @@ photos), turn the lightbox off per-page with the **Disable Lightbox** ACF
 toggle (`acffg_gallery_grid_disable_lightbox`). When on:
 
 - Thumbnails render as plain `<figure>` images — no `<a>`, no click-to-zoom.
-- The fslightbox script is **not enqueued** (the page ships zero lightbox JS/CSS).
+- No `[data-lightbox]` anchors are emitted, so the theme lightbox never engages.
 - A `gallery-grid--no-lightbox` modifier class is added (drops the zoom cursor).
 
 Override per-element with the shortcode attribute (takes precedence over the
@@ -84,5 +80,5 @@ want uniform square/cropped tiles.
 - Bare output (no container/padding) — `vc_row` owns background + padding.
 - Soft-depends on ACF (`function_exists('get_field')` guard); never
   composer-requires it.
-- Each shortcode instance gets a unique `data-fslightbox` group so multiple
+- Each shortcode instance gets a unique `data-lightbox` group so multiple
   galleries on one page stay independent.
