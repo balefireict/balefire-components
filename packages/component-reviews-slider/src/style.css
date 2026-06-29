@@ -112,16 +112,18 @@
    slide as clamped (the quote actually overflows), so short reviews stay clean. */
 .reviews-slide__more {
     display: none;
+    margin: 0;
+    padding: 0 0 2px;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid currentColor;
     font-family: var(--font-body, Montserrat, system-ui, sans-serif);
     font-size: 0.875rem;
     font-weight: 500;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: #f9cc3d;
-    text-decoration: none;
     cursor: pointer;
-    border-bottom: 1px solid currentColor;
-    padding-bottom: 2px;
     transition: color 0.2s ease;
 }
 
