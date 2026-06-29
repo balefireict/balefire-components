@@ -29,8 +29,11 @@
  * caches (WPE, Cloudflare) can hold the page forever — reviews stay fresh.
  * Slide count is hard-capped at MAX_REVIEWS (12) per fetch.
  *
- * Requires htmx on window (the consumer theme enqueues htmx globally — the
- * vmg theme bundles it via main.js). Carousel JS itself ships inline.
+ * Requires htmx AND fslightbox on window (the consumer theme provides both
+ * globally — the vmg theme bundles them via main.js). The "Read full review"
+ * trigger opens the full review in an fslightbox iframe; the slide fragment
+ * calls window.refreshFsLightbox() after the htmx swap so fslightbox picks up
+ * the freshly injected triggers. Carousel JS itself ships inline.
  * src/style.css is auto-imported by the consumer theme's Vite pipeline.
  *
  * @package Balefire\Component\ReviewsSlider
@@ -158,31 +161,6 @@ final class ReviewsSlider {
 				),
 			)
 		);
-	}
-
-	/**
-	 * Enqueue fslightbox so the "Read full review" iframe triggers work.
-	 *
-	 * Reuses the gallery-grid component's bundled fslightbox.min.js (handle
-	 * `bma-fslightbox`). If that component isn't present (handle unregistered
-	 * and class absent), this is a soft no-op — the trigger links degrade to
-	 * plain links to the review fragment.
-	 */
-	private static function enqueueLightbox(): void {
-		if ( ! wp_script_is( 'bma-fslightbox', 'registered' )
-			&& class_exists( '\Balefire\Component\GalleryGrid\GalleryGrid' ) ) {
-			wp_register_script(
-				'bma-fslightbox',
-				\Balefire\Component\GalleryGrid\GalleryGrid::fslightboxUrl(),
-				array(),
-				'3.7.5',
-				true
-			);
-		}
-
-		if ( wp_script_is( 'bma-fslightbox', 'registered' ) ) {
-			wp_enqueue_script( 'bma-fslightbox' );
-		}
 	}
 
 	/**
@@ -421,9 +399,6 @@ final class ReviewsSlider {
 
 		$autoplay = 'yes' === $atts['autoplay'] ? 'true' : 'false';
 		$interval = max( 2000, (int) $atts['interval'] );
-
-		// fslightbox powers the "Read full review" iframe triggers in the slides.
-		self::enqueueLightbox();
 
 		$fragment_url = add_query_arg(
 			array(
