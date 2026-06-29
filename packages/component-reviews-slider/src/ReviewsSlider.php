@@ -321,13 +321,46 @@ final class ReviewsSlider {
 				});
 			}
 
-			// fslightbox scans [data-fslightbox] at load; the slides arrive
-			// later via htmx, so re-scan once they're in the DOM.
-			function refreshLightbox() {
-				if (typeof window.refreshFsLightbox === 'function') { window.refreshFsLightbox(); }
+			function enhanceReviews() { markClamps(); }
+
+			// Build a detached card from the slide's own content for the
+			// lightbox. The full quote text is already in the DOM (only
+			// CSS-clamped), so no server round-trip is needed. textContent for
+			// the quote keeps it injection-safe; stars/source markup is our own.
+			function buildReviewCard(slide) {
+				var card = document.createElement('div');
+				card.className = 'reviews-lightbox';
+				var stars = slide.querySelector('.reviews-slide__stars');
+				var quote = slide.querySelector('.reviews-slide__quote');
+				var author = slide.querySelector('.reviews-slide__author');
+				var source = slide.querySelector('.reviews-slide__source');
+				var safeQuote = document.createElement('p');
+				if (quote) { safeQuote.textContent = quote.textContent; }
+				var html = '';
+				if (stars) { html += '<div class="reviews-lightbox__stars">' + stars.innerHTML + '</div>'; }
+				if (quote) { html += '<blockquote class="reviews-lightbox__quote">' + safeQuote.innerHTML + '</blockquote>'; }
+				html += '<footer class="reviews-lightbox__footer">';
+				if (author) { html += '<cite class="reviews-lightbox__author">' + author.textContent + '</cite>'; }
+				if (source) { html += '<span class="reviews-lightbox__source">' + source.innerHTML + '</span>'; }
+				html += '</footer>';
+				card.innerHTML = html;
+				return card;
 			}
 
-			function enhanceReviews() { markClamps(); refreshLightbox(); }
+			// fslightbox's free build can't render iframe/HTML-string sources
+			// (Pro only), but it DOES render a custom DOM-node source. Open one
+			// per click. If fslightbox is unavailable, let the link fall through
+			// to its href (the standalone review page).
+			document.addEventListener('click', function (e) {
+				var link = e.target.closest ? e.target.closest('.reviews-slide__more') : null;
+				if (!link) { return; }
+				var slide = link.closest('.reviews-slide');
+				if (!slide || typeof window.FsLightbox !== 'function') { return; }
+				e.preventDefault();
+				var lb = new window.FsLightbox();
+				lb.props.sources = [buildReviewCard(slide)];
+				lb.open();
+			});
 
 			if (document.readyState === 'loading') {
 				document.addEventListener('DOMContentLoaded', function () { initReviewsSliders(); enhanceReviews(); });
@@ -737,8 +770,8 @@ final class ReviewsSlider {
 					<a
 						class="reviews-slide__more"
 						href="<?php echo esc_url( $single_url ); ?>"
-						data-fslightbox="review-<?php echo (int) $post_id; ?>"
-						data-type="iframe"
+						target="_blank"
+						rel="noopener"
 						aria-label="<?php echo esc_attr( sprintf( /* translators: %s: reviewer name. */ __( 'Read the full review from %s', 'balefire' ), get_the_title() ) ); ?>"
 					><?php esc_html_e( 'Read full review', 'balefire' ); ?></a>
 				<?php endif; ?>

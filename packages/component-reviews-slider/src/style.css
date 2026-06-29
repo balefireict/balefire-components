@@ -134,6 +134,61 @@
     color: #fff;
 }
 
+/* Full-review card rendered as a custom fslightbox source (built client-side
+   from the slide). Lives outside .reviews-slider in the lightbox container. */
+.reviews-lightbox {
+    box-sizing: border-box;
+    width: min(640px, 90vw);
+    max-height: 85vh;
+    overflow-y: auto;
+    margin: auto;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    background: #fff;
+    border-radius: 14px;
+    text-align: center;
+    color: #2b3238;
+    font-family: var(--font-body, Montserrat, system-ui, sans-serif);
+}
+
+.reviews-lightbox__stars {
+    display: inline-flex;
+    gap: 0.15em;
+    margin-bottom: 1.25rem;
+    color: #f9cc3d;
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.reviews-lightbox__quote {
+    margin: 0 0 1.5rem;
+    font-family: var(--font-heading, Georgia, "Times New Roman", serif);
+    font-size: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
+    line-height: 1.55;
+    color: #1f262c;
+}
+
+.reviews-lightbox__footer {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.reviews-lightbox__author {
+    font-style: italic;
+    font-size: 1.0625rem;
+    color: #5a656e;
+}
+
+.reviews-lightbox__source {
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+}
+
+.reviews-lightbox__source svg {
+    display: block;
+}
+
 .reviews-slide__footer {
     display: inline-flex;
     align-items: center;
