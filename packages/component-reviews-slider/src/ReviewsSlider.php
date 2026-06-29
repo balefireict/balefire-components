@@ -61,6 +61,8 @@ final class ReviewsSlider {
 		add_shortcode( 'vmg_reviews_slider', array( self::class, 'render' ) );
 		add_action( 'wp_ajax_vmg_reviews_slider', array( self::class, 'ajax' ) );
 		add_action( 'wp_ajax_nopriv_vmg_reviews_slider', array( self::class, 'ajax' ) );
+		add_action( 'wp_ajax_vmg_review_single', array( self::class, 'ajaxSingle' ) );
+		add_action( 'wp_ajax_nopriv_vmg_review_single', array( self::class, 'ajaxSingle' ) );
 	}
 
 	/**
@@ -156,6 +158,31 @@ final class ReviewsSlider {
 				),
 			)
 		);
+	}
+
+	/**
+	 * Enqueue fslightbox so the "Read full review" iframe triggers work.
+	 *
+	 * Reuses the gallery-grid component's bundled fslightbox.min.js (handle
+	 * `bma-fslightbox`). If that component isn't present (handle unregistered
+	 * and class absent), this is a soft no-op — the trigger links degrade to
+	 * plain links to the review fragment.
+	 */
+	private static function enqueueLightbox(): void {
+		if ( ! wp_script_is( 'bma-fslightbox', 'registered' )
+			&& class_exists( '\Balefire\Component\GalleryGrid\GalleryGrid' ) ) {
+			wp_register_script(
+				'bma-fslightbox',
+				\Balefire\Component\GalleryGrid\GalleryGrid::fslightboxUrl(),
+				array(),
+				'3.7.5',
+				true
+			);
+		}
+
+		if ( wp_script_is( 'bma-fslightbox', 'registered' ) ) {
+			wp_enqueue_script( 'bma-fslightbox' );
+		}
 	}
 
 	/**
@@ -303,10 +330,32 @@ final class ReviewsSlider {
 				});
 			}
 
+			// Flag slides whose quote is clamped (overflows the line-clamp) so
+			// CSS can reveal the "Read full review" trigger only where there's
+			// hidden text. Measured even while hidden — grid-stacked slides
+			// still compute layout.
+			function markClamps() {
+				document.querySelectorAll('.reviews-slide__quote').forEach(function (q) {
+					var slide = q.closest('.reviews-slide');
+					if (slide) {
+						slide.classList.toggle('reviews-slide--clamped', q.scrollHeight - q.clientHeight > 2);
+					}
+				});
+			}
+
+			// fslightbox scans [data-fslightbox] at load; the slides arrive
+			// later via htmx, so re-scan once they're in the DOM.
+			function refreshLightbox() {
+				if (typeof window.refreshFsLightbox === 'function') { window.refreshFsLightbox(); }
+			}
+
+			function enhanceReviews() { markClamps(); refreshLightbox(); }
+
 			if (document.readyState === 'loading') {
-				document.addEventListener('DOMContentLoaded', initReviewsSliders);
+				document.addEventListener('DOMContentLoaded', function () { initReviewsSliders(); enhanceReviews(); });
 			} else {
 				initReviewsSliders();
+				enhanceReviews();
 			}
 
 			// Slides arrive as an htmx fragment after page load — re-run the
@@ -316,6 +365,14 @@ final class ReviewsSlider {
 				var root = e.target && e.target.closest ? e.target.closest('[data-reviews-slider]') : null;
 				if (root && !root.querySelector('.reviews-slide')) { root.hidden = true; }
 				initReviewsSliders();
+				enhanceReviews();
+			});
+
+			// Re-evaluate clamping when the layout width changes.
+			var clampTimer = null;
+			window.addEventListener('resize', function () {
+				if (clampTimer) { clearTimeout(clampTimer); }
+				clampTimer = setTimeout(markClamps, 150);
 			});
 		})();
 		</script>
@@ -364,6 +421,9 @@ final class ReviewsSlider {
 
 		$autoplay = 'yes' === $atts['autoplay'] ? 'true' : 'false';
 		$interval = max( 2000, (int) $atts['interval'] );
+
+		// fslightbox powers the "Read full review" iframe triggers in the slides.
+		self::enqueueLightbox();
 
 		$fragment_url = add_query_arg(
 			array(
@@ -437,6 +497,170 @@ final class ReviewsSlider {
 
 		echo self::renderSlides( $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fragment built from escaped parts.
 		wp_die( '', '', array( 'response' => 200 ) );
+	}
+
+	/**
+	 * admin-ajax endpoint (wp_ajax_[nopriv_]vmg_review_single): prints a
+	 * standalone HTML document for a single review, loaded inside the
+	 * fslightbox iframe. Public, read-only, id-validated against the published
+	 * `review` CPT. nocache_headers() so caches never hold it.
+	 */
+	public static function ajaxSingle(): void {
+		nocache_headers();
+		header( 'Content-Type: text/html; charset=utf-8' );
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public read-only fragment.
+		$id = absint( wp_unslash( $_GET['id'] ?? 0 ) );
+
+		echo self::renderSingle( $id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self-contained doc built from escaped parts.
+		wp_die( '', '', array( 'response' => 200 ) );
+	}
+
+	/**
+	 * Build the standalone single-review document shown in the lightbox iframe.
+	 *
+	 * Self-contained (inline CSS, no theme assets) since it renders in an
+	 * isolated iframe. Returns a minimal empty doc when the id doesn't resolve
+	 * to a published review.
+	 *
+	 * @param int $id Review post ID.
+	 * @return string Full HTML document.
+	 */
+	private static function renderSingle( int $id ): string {
+		$post = $id ? get_post( $id ) : null;
+		if ( ! $post instanceof \WP_Post || 'review' !== $post->post_type || 'publish' !== $post->post_status ) {
+			return '<!doctype html><html><head><meta charset="utf-8"><title></title></head><body></body></html>';
+		}
+
+		$rating = (float) get_post_meta( $id, 'vmg_rating', true );
+		$stars  = max( 0, min( 5, (int) round( $rating ) ) );
+		$url    = (string) get_post_meta( $id, 'vmg_source_url', true );
+		$text   = trim( wp_strip_all_tags( $post->post_content ) );
+		$author = get_the_title( $id );
+
+		$source_terms = wp_get_object_terms( $id, 'review_source', array( 'fields' => 'slugs' ) );
+		$source       = is_array( $source_terms ) && $source_terms ? $source_terms[0] : '';
+		$source_label = self::sourceLabels()[ $source ] ?? '';
+
+		$source_icon = '';
+		if ( 'google' === $source ) {
+			$source_icon = self::googleIcon();
+		} elseif ( 'facebook' === $source ) {
+			$source_icon = self::facebookIcon();
+		} elseif ( 'theknot' === $source ) {
+			$source_icon = self::knotIcon();
+		}
+
+		ob_start();
+		?>
+<!doctype html>
+<html lang="<?php echo esc_attr( get_bloginfo( 'language' ) ); ?>">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex, nofollow">
+	<title><?php echo esc_html( sprintf( /* translators: %s: reviewer name. */ __( 'Review from %s', 'balefire' ), $author ) ); ?></title>
+	<style>
+		:root { color-scheme: light; }
+		* { box-sizing: border-box; }
+		html, body { margin: 0; }
+		body {
+			min-height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: clamp(1.25rem, 4vw, 3rem);
+			background: #f4f5f6;
+			font-family: Montserrat, system-ui, -apple-system, sans-serif;
+			color: #2b3238;
+		}
+		.review {
+			width: 100%;
+			max-width: 640px;
+			margin: auto;
+			background: #fff;
+			border-radius: 14px;
+			box-shadow: 0 18px 50px rgba(20, 28, 36, 0.16);
+			padding: clamp(1.5rem, 4vw, 2.75rem);
+			text-align: center;
+		}
+		.review__stars {
+			display: inline-flex;
+			gap: 0.15em;
+			margin-bottom: 1.25rem;
+			color: #f9cc3d;
+			font-size: 1.35rem;
+			line-height: 1;
+		}
+		.review__quote {
+			margin: 0 0 1.5rem;
+			font-family: Georgia, "Times New Roman", serif;
+			font-size: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
+			line-height: 1.55;
+			color: #1f262c;
+		}
+		.review__footer {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.55rem;
+		}
+		.review__author {
+			font-style: italic;
+			font-size: 1.0625rem;
+			color: #5a656e;
+		}
+		.review__source { display: inline-flex; align-items: center; line-height: 0; }
+		.review__source svg { display: block; }
+		.review__source--text {
+			line-height: 1;
+			font-size: 0.9375rem;
+			color: #5a656e;
+			text-decoration: none;
+		}
+		.review__source--text:hover { text-decoration: underline; }
+	</style>
+</head>
+<body>
+	<article class="review">
+		<?php if ( $stars > 0 ) : ?>
+			<div class="review__stars" role="img" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: number of stars out of 5. */ __( '%d out of 5 stars', 'balefire' ), $stars ) ); ?>">
+				<?php echo str_repeat( '<span aria-hidden="true">&#9733;</span>', $stars ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup ?>
+			</div>
+		<?php endif; ?>
+
+		<?php if ( '' !== $text ) : ?>
+			<blockquote class="review__quote">&ldquo;<?php echo nl2br( esc_html( $text ) ); ?>&rdquo;</blockquote>
+		<?php endif; ?>
+
+		<footer class="review__footer">
+			<cite class="review__author">&ndash;&nbsp;<?php echo esc_html( $author ); ?></cite>
+			<?php if ( '' !== $source_icon ) : ?>
+				<span class="review__source" aria-label="<?php echo esc_attr( $source_label ); ?>">
+					<?php
+					if ( '' !== $url ) {
+						printf(
+							'<a href="%s" target="_blank" rel="noopener nofollow">%s</a>',
+							esc_url( $url ),
+							$source_icon // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static inline SVG
+						);
+					} else {
+						echo $source_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static inline SVG
+					}
+					?>
+				</span>
+			<?php elseif ( '' !== $source_label ) : ?>
+				<?php if ( '' !== $url ) : ?>
+					<a class="review__source--text" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener nofollow"><?php echo esc_html( $source_label ); ?></a>
+				<?php else : ?>
+					<span class="review__source--text"><?php echo esc_html( $source_label ); ?></span>
+				<?php endif; ?>
+			<?php endif; ?>
+		</footer>
+	</article>
+</body>
+</html>
+		<?php
+		return (string) ob_get_clean();
 	}
 
 	/**
@@ -526,6 +750,22 @@ final class ReviewsSlider {
 
 				<?php if ( '' !== $text ) : ?>
 					<blockquote class="reviews-slide__quote">&ldquo;<?php echo esc_html( $text ); ?>&rdquo;</blockquote>
+					<?php
+					$single_url = add_query_arg(
+						array(
+							'action' => 'vmg_review_single',
+							'id'     => $post_id,
+						),
+						admin_url( 'admin-ajax.php' )
+					);
+					?>
+					<a
+						class="reviews-slide__more"
+						href="<?php echo esc_url( $single_url ); ?>"
+						data-fslightbox="review-<?php echo (int) $post_id; ?>"
+						data-type="iframe"
+						aria-label="<?php echo esc_attr( sprintf( /* translators: %s: reviewer name. */ __( 'Read the full review from %s', 'balefire' ), get_the_title() ) ); ?>"
+					><?php esc_html_e( 'Read full review', 'balefire' ); ?></a>
 				<?php endif; ?>
 
 				<footer class="reviews-slide__footer">

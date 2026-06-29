@@ -99,7 +99,39 @@
     line-height: 1.45;
     letter-spacing: 0.01em;
     color: #fff;
-    text-wrap: balance;
+    /* Truncate long quotes to five lines with an ellipsis; the full text
+       opens in the fslightbox iframe via the "Read full review" trigger. */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+    overflow: hidden;
+}
+
+/* "Read full review" — fslightbox iframe trigger. Hidden until JS flags the
+   slide as clamped (the quote actually overflows), so short reviews stay clean. */
+.reviews-slide__more {
+    display: none;
+    font-family: var(--font-body, Montserrat, system-ui, sans-serif);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #f9cc3d;
+    text-decoration: none;
+    cursor: pointer;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+    transition: color 0.2s ease;
+}
+
+.reviews-slide--clamped .reviews-slide__more {
+    display: inline-block;
+}
+
+.reviews-slide__more:hover,
+.reviews-slide__more:focus-visible {
+    color: #fff;
 }
 
 .reviews-slide__footer {
