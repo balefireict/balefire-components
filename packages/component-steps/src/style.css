@@ -5,7 +5,7 @@
  * (.bma-auto-grid / .auto-grid-cols-N / .auto-grid-gap-6) are owned by
  * component-auto-grid and are intentionally NOT styled here.
  *
- * Ported from rockerbox theme resources/css/sections.css ("Simple Steps Card").
+ * Source: Balefire reference layouts.css ("Simple Steps Card").
  * Tailwind utility classes that the original markup carried (flex, flex-col,
  * items-stretch, text-center, rounded-[...]) are reproduced here in vanilla CSS.
  * Theme spacing/color tokens are replaced with explicit values exposed as

@@ -18,7 +18,7 @@
  *
  * Note: this monorepo version uses a FLAT card attribute schema (no nested
  * [brand_icon_logo] / [brand_icon_icon] shortcodes inside the card body).
- * Rockerbox's original implementation used HTML walking to extract those
+ * the source theme's original implementation used HTML walking to extract those
  * nested shortcodes from the body — preserved there for legacy content,
  * simplified here so the package is self-contained and the WPBakery editor
  * shows all card options in a single panel.
@@ -180,12 +180,21 @@ final class BrandIconCards {
 	}
 
 	/**
-	 * Register both [brand_icon_cards] and [brand_icon_card] shortcodes.
-	 * Also registers hyphenated aliases for legacy markup (rockerbox used both).
+	/**
+	 * Register both parent and child shortcodes.
+	 *
+	 * bma_brand_icon_cards / bma_brand_icon_card are the primary tags.
+	 * Legacy brand_* and hyphenated variants are kept as aliases for
+	 * backward compat with existing content.
 	 */
 	public static function register(): void {
+		// Primary bma_ tags.
+		add_shortcode( 'bma_brand_icon_cards', array( self::class, 'render' ) );
+		add_shortcode( 'bma_brand_icon_card', array( self::class, 'renderCard' ) );
+		// Legacy underscore aliases.
 		add_shortcode( 'brand_icon_cards', array( self::class, 'render' ) );
 		add_shortcode( 'brand_icon_card', array( self::class, 'renderCard' ) );
+		// Legacy hyphenated aliases.
 		add_shortcode( 'brand-icon-cards', array( self::class, 'render' ) );
 		add_shortcode( 'brand-icon-card', array( self::class, 'renderCard' ) );
 	}

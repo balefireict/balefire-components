@@ -1,7 +1,7 @@
 /**
  * balefireict/component-footer-cta — styles.
  *
- * Ported from rockerbox balefire theme resources/css/sections.css
+ * Source: Balefire reference layouts.css
  * (section "13. CTA SECTION"). Covers the centered CTA content block:
  * inner wrapper, preheader, title, content, and the button actions row.
  *
@@ -60,7 +60,7 @@
 
 /* Button actions row. Replaces the Tailwind utilities
    (flex flex-col items-center justify-center gap-4 sm:flex-row) that were
-   on the button wrapper in the rockerbox markup. */
+   on the button wrapper in the the source theme markup. */
 .bma-cta__actions {
     display: flex;
     flex-direction: column;

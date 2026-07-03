@@ -1,7 +1,7 @@
 # balefireict/component-portrait-slider
 
 Swipeable portrait image-card slider for WordPress + WPBakery, ported from the
-rockerbox `balefire` theme. A parent container holds any number of portrait
+the source theme `balefire` theme. A parent container holds any number of portrait
 slide children rendered inside a [Swiper](https://swiperjs.com/) carousel.
 
 ## Shortcodes registered
@@ -73,6 +73,6 @@ properties (all carry standalone fallbacks):
 
 ## Source attribution
 
-Ported from rockerbox theme:
+Source: Balefire reference layouts
 `inc/shortcodes/bma-industry-slider.php` and `.bma-portrait-*` rules in
 `resources/css/swiper.css`.

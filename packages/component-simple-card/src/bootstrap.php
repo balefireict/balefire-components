@@ -2,7 +2,7 @@
 /**
  * balefireict/component-simple-card — bootstrap.
  *
- * Defines thin global function wrappers (keeping the original rockerbox
+ * Defines thin global function wrappers (keeping the original the source theme
  * shortcode-callback names), registers the parent + child shortcodes, wires
  * vc_map on vc_before_init, and registers the WPBakeryShortCodesContainer
  * subclass on vc_after_init.

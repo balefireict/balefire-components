@@ -1,7 +1,7 @@
 /**
  * balefireict/component-portrait-slider styles.
  *
- * Ported from rockerbox theme resources/css/swiper.css (.bma-portrait-* rules).
+ * Source: Balefire reference layouts.css (.bma-portrait-* rules).
  * Swiper's own core CSS (swiper-bundle.min.css) is NOT bundled here — the
  * consumer theme must enqueue Swiper's CSS + JS itself.
  *

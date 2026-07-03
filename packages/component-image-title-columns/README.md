@@ -4,7 +4,7 @@ BMA Image Title Columns — a responsive flex grid of image tiles, each with a
 centered title beneath the image. Built for museum / destination / fleet-style
 galleries where photos are the dominant element.
 
-Derived from a David Tours SVG reference (landscape image rectangles with a
+Derived from a the source site SVG reference (landscape image rectangles with a
 title beneath each).
 
 ## Shortcodes

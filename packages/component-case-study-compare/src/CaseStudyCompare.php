@@ -9,14 +9,14 @@
  *
  * Self-closing attribute-driven element (no enclosed content):
  *   [bma_compare
- *      left_icon="2773"  left_title="Before Rockerbox"
+ *      left_icon="2773"  left_title="Before the source theme"
  *      left_body="$160,000 in credits<br>Normal results<br>Manual process"
- *      right_icon="2770" right_title="With Rockerbox"
+ *      right_icon="2770" right_title="With the source theme"
  *      right_body="$950,000 in credits<br>Optimized results<br>Automated process"]
  *
  * Icons: numeric attachment id OR full URL. Body allows <br>, <strong>.
  *
- * Ported from rockerbox/wp-content/themes/balefire/inc/shortcodes/bma-case-study-compare.php.
+ * Source: Balefire reference layouts.php.
  * The icon-card render helpers (bma_render_icon_card / bma_icon_card_icon_html) from
  * bma-icon-card.php are inlined here as private static methods (the only logic this
  * component needs); when a theme provides the global bma_render_icon_card(), it is
@@ -171,7 +171,7 @@ final class CaseStudyCompare {
 	}
 
 	// -----------------------------------------------------------------------
-	// Inlined icon-card helpers (from rockerbox inc/shortcodes/bma-icon-card.php).
+	// Inlined icon-card helpers (from the source theme inc/shortcodes/bma-icon-card.php).
 	// Only the logic needed by this component is inlined. Global equivalents,
 	// when defined by a theme, are preferred above.
 	// -----------------------------------------------------------------------

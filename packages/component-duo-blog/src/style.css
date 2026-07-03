@@ -2,7 +2,7 @@
  * balefireict/component-duo-blog — styles.
  *
  * Latest posts as large image-cover cards in a 2-column grid, built from
- * davidtours/layouts/sections/duo-blog.svg. Card geometry from the SVG:
+ * the source site/layouts/sections/duo-blog.svg. Card geometry from the SVG:
  * 500x303 card, 5px radius, #e8e8e8 hairline border, soft drop shadow,
  * dark wash + bottom gradient over the image, white 20px semibold title
  * and a #5689e3 Read More button inset 25px from the left/bottom.

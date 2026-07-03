@@ -48,5 +48,5 @@ calls needed in the theme's `functions.php`.
 
 ## Ported from
 
-`rockerbox/wp-content/themes/balefire/inc/shortcodes/bma-image.php` — same
+`the source theme: inc/shortcodes/bma-image.php` — same
 two functions, restructured to the hybrid PSR-4 + global-wrappers pattern.

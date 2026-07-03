@@ -14,13 +14,13 @@ optional link with arrow.
 
 ## Card attribute schema (flat, not nested)
 
-Unlike the rockerbox original, this monorepo version uses a **flat
+Unlike the the source theme original, this monorepo version uses a **flat
 attribute schema** on the card shortcode. There are no nested
 `[brand_icon_logo]` or `[brand_icon_icon]` shortcodes inside the card
 body. The card shortcode accepts `media_image`/`media_svg` for the large
 media area and `logo_image`/`logo_svg` for the top-right logo. This makes
 the WPBakery editor panel show all card options in one place and removes
-the HTML-walking complexity the rockerbox version needed to extract nested
+the HTML-walking complexity the the source theme version needed to extract nested
 shortcodes from the body content.
 
 `media_svg` / `logo_svg` take priority over `media_image` / `logo_image`
@@ -87,7 +87,7 @@ the tokens are undefined.
 
 ## Ported from
 
-`rockerbox/wp-content/themes/balefire/inc/shortcodes/brand-icon-cards.php`
+`the source theme: inc/shortcodes/brand-icon-cards.php`
 plus `inc/shortcodes/bma-card-media.php` (the latter is folded in as the
 private `CardMedia` class). API changed from nested shortcodes to flat
 attributes — see "Card attribute schema" above.

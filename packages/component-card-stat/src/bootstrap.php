@@ -2,7 +2,7 @@
 /**
  * balefireict/component-card-stat — bootstrap.
  *
- * Defines thin global function wrappers (keeping the original rockerbox
+ * Defines thin global function wrappers (keeping the original the source theme
  * function names), registers the parent grid + child card + icon shortcodes,
  * wires vc_map on vc_before_init, and registers the backend-editor
  * preview classes (or the plain WPBakeryShortCodesContainer fallback)

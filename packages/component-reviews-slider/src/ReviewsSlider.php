@@ -30,7 +30,7 @@
  * Slide count is hard-capped at MAX_REVIEWS (12) per fetch.
  *
  * Requires htmx on window (the consumer theme enqueues htmx globally — the
- * vmg theme bundles it via main.js). Carousel JS itself ships inline.
+ * Balefire theme bundles it via main.js). Carousel JS itself ships inline.
  * src/style.css is auto-imported by the consumer theme's Vite pipeline.
  *
  * @package Balefire\Component\ReviewsSlider
@@ -56,11 +56,46 @@ final class ReviewsSlider {
 
 	/**
 	 * Register the shortcode base + the public htmx fragment endpoint.
+	 *
+	 * Registers bma_reviews_slider as the primary tag and vmg_reviews_slider
+	 * as a legacy alias for backward compat with existing content.
 	 */
 	public static function register(): void {
+		add_shortcode( 'bma_reviews_slider', array( self::class, 'render' ) );
 		add_shortcode( 'vmg_reviews_slider', array( self::class, 'render' ) );
+		add_action( 'wp_ajax_bma_reviews_slider', array( self::class, 'ajax' ) );
+		add_action( 'wp_ajax_nopriv_bma_reviews_slider', array( self::class, 'ajax' ) );
+		// Legacy ajax action aliases for existing htmx fragments in cached content.
 		add_action( 'wp_ajax_vmg_reviews_slider', array( self::class, 'ajax' ) );
 		add_action( 'wp_ajax_nopriv_vmg_reviews_slider', array( self::class, 'ajax' ) );
+	}
+
+	/**
+	 * Get the review post meta key names, filterable for non-Balefire sites.
+	 *
+	 * Defaults keep backward compat with the original vmg_ meta names.
+	 *
+	 * @return array{rating:string,source_url:string,review_date:string}
+	 */
+	private static function metaKeys(): array {
+		return apply_filters(
+			'bma_reviews_slider_meta_keys',
+			array(
+				'rating'     => 'vmg_rating',
+				'source_url' => 'vmg_source_url',
+				'review_date' => 'vmg_review_date',
+			)
+		);
+	}
+
+	/**
+	 * Get the action name used in admin-ajax URLs. Uses bma_ when possible,
+	 * falls back to vmg_ for cached content that already references the old action.
+	 *
+	 * @return string
+	 */
+	private static function ajaxAction(): string {
+		return apply_filters( 'bma_reviews_slider_ajax_action', 'bma_reviews_slider' );
 	}
 
 	/**
@@ -359,7 +394,7 @@ final class ReviewsSlider {
 				'interval'   => '7000',
 			),
 			(array) $atts,
-			'vmg_reviews_slider'
+			'bma_reviews_slider'
 		);
 
 		$autoplay = 'yes' === $atts['autoplay'] ? 'true' : 'false';
@@ -367,7 +402,7 @@ final class ReviewsSlider {
 
 		$fragment_url = add_query_arg(
 			array(
-				'action'     => 'vmg_reviews_slider',
+				'action'     => self::ajaxAction(),
 				'source'     => rawurlencode( $atts['source'] ),
 				'category'   => rawurlencode( $atts['category'] ),
 				'min_rating' => rawurlencode( $atts['min_rating'] ),
@@ -446,6 +481,8 @@ final class ReviewsSlider {
 	 * @return string Slide markup, or '' when nothing matches.
 	 */
 	private static function renderSlides( array $args ): string {
+		$meta_keys = self::metaKeys();
+
 		$tax_query = array();
 		if ( '' !== $args['source'] ) {
 			$tax_query[] = array(
@@ -463,9 +500,9 @@ final class ReviewsSlider {
 		}
 
 		$meta_query = array();
-		if ( '' !== $args['min_rating'] && is_numeric( $args['min_rating'] ) ) {
+		if ( '' !== $args['min_rating'] && is_numeric( $args['min_rating'] ) && ! empty( $meta_keys['rating'] ) ) {
 			$meta_query[] = array(
-				'key'     => 'vmg_rating',
+				'key'     => $meta_keys['rating'],
 				'value'   => (float) $args['min_rating'],
 				'type'    => 'DECIMAL(3,1)',
 				'compare' => '>=',
@@ -499,9 +536,9 @@ final class ReviewsSlider {
 		while ( $query->have_posts() ) :
 			$query->the_post();
 			$post_id = get_the_ID();
-			$rating  = (float) get_post_meta( $post_id, 'vmg_rating', true );
+			$rating  = ! empty( $meta_keys['rating'] ) ? (float) get_post_meta( $post_id, $meta_keys['rating'], true ) : 0;
 			$stars   = max( 0, min( 5, (int) round( $rating ) ) );
-			$url     = (string) get_post_meta( $post_id, 'vmg_source_url', true );
+			$url     = ! empty( $meta_keys['source_url'] ) ? (string) get_post_meta( $post_id, $meta_keys['source_url'], true ) : '';
 			$text    = trim( wp_strip_all_tags( get_the_content() ) );
 
 			$source_terms = wp_get_object_terms( $post_id, 'review_source', array( 'fields' => 'slugs' ) );

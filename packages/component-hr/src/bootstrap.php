@@ -2,7 +2,7 @@
 /**
  * balefireict/component-hr — bootstrap.
  *
- * Defines a thin global function wrapper (preserving the original rockerbox
+ * Defines a thin global function wrapper (preserving the original the source theme
  * name bma_hr_shortcode), registers the shortcode, and wires vc_map on
  * vc_before_init.
  *
@@ -19,7 +19,7 @@ if ( ! function_exists( 'bma_hr_shortcode' ) ) {
 	/**
 	 * Programmatic equivalent of do_shortcode('[bma_hr]').
 	 *
-	 * Keeps the original rockerbox global function name so existing themes
+	 * Keeps the original the source theme global function name so existing themes
 	 * that call it directly keep working.
 	 *
 	 * @param array $atts Shortcode attributes.

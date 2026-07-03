@@ -2,7 +2,7 @@
 /**
  * balefireict/component-footer-cta — bootstrap.
  *
- * Defines a thin global function wrapper (keeping the original rockerbox
+ * Defines a thin global function wrapper (keeping the original the source theme
  * shortcode callback name so existing themes keep working), registers the
  * [bma_footer_cta] shortcode, and wires vc_map on vc_before_init.
  *

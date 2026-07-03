@@ -6,7 +6,7 @@
  * 2-column grid. Each card: featured image fill, dark wash + bottom
  * gradient, white title bottom-left, "Read More" button.
  *
- * Built from davidtours/layouts/sections/duo-blog.svg.
+ * Source: Balefire reference layouts.svg.
  *
  * Source of truth class. Global function wrapper and vc_map wiring live
  * in bootstrap.php.

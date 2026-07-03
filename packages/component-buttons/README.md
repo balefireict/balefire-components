@@ -45,7 +45,7 @@ prefixed; 11-digit numbers starting with `1` are kept).
 The link inherits its color from context (`currentColor`), so the icon and
 text always match. Consumer themes color `.bma-btn-phone` for their
 secondary/brand color — e.g. `color: var(--vmg-blue-dark);` (#00186c) on
-davidtours/vmg. The `.btn-icon` rules above handle icon sizing.
+the source site/Balefire. The `.btn-icon` rules above handle icon sizing.
 
 `renderIcon('phone')` is retained for backward compatibility with existing
 `[bma_button icon="phone"]` content; the icon picker no longer offers Phone
@@ -54,7 +54,7 @@ davidtours/vmg. The `.btn-icon` rules above handle icon sizing.
 ## Icons
 
 Built-in SVG icons render inline before the label text:
-- **Calendar** — from David Tours layout-buttons.svg (calendar with checkmark)
+- **Calendar** — from the source site layout-buttons.svg (calendar with checkmark)
 - **Custom** — uploads any image/SVG from the media library
 
 Icons inherit `currentColor` for fill, matching the button text color.

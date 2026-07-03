@@ -3,7 +3,7 @@
  * balefireict/component-auto-grid — AutoGrid helper.
  *
  * Owns the shared `bma-auto-grid` responsive grid CSS used by several
- * rockerbox card shortcodes (simple-card, steps, card-stat,
+ * the source theme card shortcodes (simple-card, steps, card-stat,
  * team-member-centered, simple-image-card). This package registers NO
  * shortcode and NO vc_map — it only ships the grid utility CSS plus a
  * small helper for building the wrapper class string.
@@ -29,7 +29,7 @@ final class AutoGrid {
 	 * Build the wrapper class string for a bma-auto-grid container.
 	 *
 	 * Returns the base grid class plus a mobile base column count and a
-	 * desktop (lg) column count — matching the class strings the rockerbox
+	 * desktop (lg) column count — matching the class strings the the source theme
 	 * card shortcodes emit, e.g.:
 	 *   bma-auto-grid auto-grid-gap-6 auto-grid-cols-1 lg:auto-grid-cols-3
 	 *

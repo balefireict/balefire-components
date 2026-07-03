@@ -2,7 +2,7 @@
 /**
  * balefireict/component-portrait-slider — bootstrap.
  *
- * Defines the ORIGINAL rockerbox global function wrappers (so existing
+ * Defines the ORIGINAL the source theme global function wrappers (so existing
  * themes keep working), registers the parent + child shortcodes, wires
  * vc_map on vc_before_init, and registers the WPBakeryShortCodesContainer
  * subclass on vc_after_init.

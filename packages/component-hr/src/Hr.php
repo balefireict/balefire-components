@@ -11,7 +11,7 @@
  * Source of truth classes. The global function wrapper (bma_hr_shortcode)
  * is defined in bootstrap.php. add_shortcode and vc_map are wired there too.
  *
- * Ported from rockerbox inc/shortcodes/bma-hr.php.
+ * Source: Balefire reference layouts.php.
  *
  * @package Balefire\Component\Hr
  */

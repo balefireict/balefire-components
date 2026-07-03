@@ -10,7 +10,7 @@ card without re-implementing it.
 
 ## Provides
 
-- `[latest_blog count="3" show_category="false"]` — rockerbox shortcode name (preserved for backward compat)
+- `[latest_blog count="3" show_category="false"]` — the source theme shortcode name (preserved for backward compat)
 - `[bma_latest_blog ...]` — alias
 - Global functions: `bma_latest_blog_render()`, `bma_post_card( $post_id )`
 - WPBakery `vc_map` for the shortcode (uses the legacy `latest_blog` base)
@@ -26,7 +26,7 @@ Per project rule, this package's CSS uses explicit hex colors and rem
 spacing, not Tailwind utility classes or `--color-*` / `--space-*` token
 lookups. The card surface is transparent (no card border, no shadow) — the
 `bma-post-card__media` figure has the rounded corners and the image fills
-it. This matches the original rockerbox card visual.
+it. This matches the original the source theme card visual.
 
 ## PostCard::render public API
 
@@ -78,11 +78,11 @@ optional integrations.
 
 ## Ported from
 
-- `rockerbox/wp-content/themes/balefire/inc/shortcodes/bma-latest-blog.php` — shortcode + query loop
-- `rockerbox/wp-content/themes/balefire/inc/post-card.php` — partial markup (vanilla-rewritten, inlined into PostCard.php as the source of truth)
+- `the source theme: inc/shortcodes/bma-latest-blog.php` — shortcode + query loop
+- `the source theme: inc/post-card.php` — partial markup (vanilla-rewritten, inlined into PostCard.php as the source of truth)
 
 The post-card markup that was previously a `require __DIR__ . '/../post-card.php'`
-sibling file in rockerbox is now inlined into `PostCard::render()`. The
+sibling file in the source theme is now inlined into `PostCard::render()`. The
 public `PostCard::render( $post_id )` method gives the same affordance
 for blog archive / search templates — they can call it instead of doing a
 `require` on a partial that doesn't exist in the monorepo.

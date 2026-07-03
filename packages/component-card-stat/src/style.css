@@ -1,7 +1,7 @@
 /**
  * balefireict/component-card-stat — vanilla CSS.
  *
- * Ported from rockerbox resources/css/sections.css (.bma-card-stat block) plus
+ * Source: Balefire reference layouts.css (.bma-card-stat block) plus
  * the Tailwind utilities stripped from the markup (flex items-end
  * justify-between gap-3, grid grid-cols-2 gap-4, flex flex-col gap-4,
  * rounded-lg, shrink-0, block, h-12 w-auto object-contain).

@@ -1,6 +1,6 @@
 # balefireict/component-auto-grid
 
-Shared responsive grid utility for the balefire / rockerbox card components.
+Shared responsive grid utility for the balefire / the source theme card components.
 This package owns the `bma-auto-grid` grid CSS so the individual card
 packages don't each redefine it.
 
@@ -58,7 +58,7 @@ works standalone.
 
 ## Source attribution
 
-Ported from the rockerbox balefire theme:
+Ported from the the source theme balefire theme:
 `resources/css/sections.css` (auto-grid utilities block) and the
 `bma-auto-grid` markup emitted by `inc/shortcodes/bma-simple-card.php`,
 `bma-steps.php`, `bma-card-stat.php`, `bma-team-member-centered.php`,

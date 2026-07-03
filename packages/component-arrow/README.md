@@ -41,7 +41,7 @@ theme's `functions.php`.
 
 ## Ported from
 
-- `rockerbox/wp-content/themes/balefire/inc/shortcodes/bma-arrow.php` — `bma_arrow_svg()`
-- `rockerbox/wp-content/themes/balefire/inc/shortcodes/bma-safe-svg.php` — `bma_safe_svg()`
+- `the source theme: inc/shortcodes/bma-arrow.php` — `bma_arrow_svg()`
+- `the source theme: inc/shortcodes/bma-safe-svg.php` — `bma_safe_svg()`
 
 Both merged into one package since they're conceptually SVG-related.

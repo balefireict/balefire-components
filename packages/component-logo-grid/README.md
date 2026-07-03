@@ -57,7 +57,7 @@ None.
 
 ## Ported from
 
-`rockerbox/wp-content/themes/balefire/inc/shortcodes/bma-logo-grid.php`
+`the source theme: inc/shortcodes/bma-logo-grid.php`
 — same shortcodes, same attributes. Replaced the `auto-grid-cols-N` Tailwind
 modifier with a `data-cols` attribute + CSS custom property (cleaner, no
 utility classes, no JS-required class swap on resize).

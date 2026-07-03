@@ -4,7 +4,7 @@
  *
  * Renders a <figure class="bma-image"> wrapping an <img> with object-fit,
  * crop position, aspect ratio, and optional rounded-corner controls. The
- * original rockerbox source expressed these as Tailwind utility classes;
+ * original the source theme source expressed these as Tailwind utility classes;
  * this port emits semantic modifier classes (bma-image--cover,
  * bma-image--crop-top, bma-image--aspect-video, bma-image--rounded, …)
  * whose visual behaviour is defined in src/style.css.
@@ -19,7 +19,7 @@
  * bma_image_fit_class, bma_image_crop_class, bma_image_aspect_class) are
  * defined in bootstrap.php. add_shortcode and vc_map are wired there too.
  *
- * Ported from rockerbox inc/shortcodes/bma-image-text.php.
+ * Source: Balefire reference layouts.php.
  *
  * @package Balefire\Component\Image
  */

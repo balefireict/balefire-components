@@ -1,6 +1,6 @@
 {
     "name": "balefireict/component-auto-grid",
-    "description": "BMA Auto Grid - shared responsive flex-wrap grid utility classes (bma-auto-grid / auto-grid-cols-N / auto-grid-gap-N) used by several rockerbox card shortcodes. CSS-only utility package, vanilla CSS, registers no shortcode.",
+    "description": "BMA Auto Grid - shared responsive flex-wrap grid utility classes (bma-auto-grid / auto-grid-cols-N / auto-grid-gap-N) used by several Balefire card shortcodes. CSS-only utility package, vanilla CSS, registers no shortcode.",
     "type": "library",
     "license": "MIT",
     "require": {

@@ -2,7 +2,7 @@
 /**
  * PostCard — renders a single blog post card.
  *
- * Vanilla, inlined from rockerbox's `inc/post-card.php`. No Tailwind utility
+ * Vanilla, inlined from the source theme's `inc/post-card.php`. No Tailwind utility
  * classes, no `--color-*` / `--space-*` token lookups (per project rule).
  * Spacing and colors are explicit hex / rem values; the consumer theme can
  * override via descendant selectors if needed.

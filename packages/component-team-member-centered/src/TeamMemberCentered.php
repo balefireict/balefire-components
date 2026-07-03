@@ -14,7 +14,7 @@
  * bma_team_member_shortcode) are defined in bootstrap.php. add_shortcode,
  * vc_map, and the WPBakeryShortCodesContainer subclass are also wired there.
  *
- * Ported from rockerbox inc/shortcodes/bma-team-member-centered.php.
+ * Source: Balefire reference layouts.php.
  *
  * @package Balefire\Component\TeamMemberCentered
  */

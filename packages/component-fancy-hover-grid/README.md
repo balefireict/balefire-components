@@ -29,7 +29,7 @@ Tiles accept an optional `text` line (manual att / WPBakery textarea, or excerpt
 
 The component also registers typo/hyphen aliases for manual shortcode usage: `[bma_protrait_grid]`, `[bma-fancy-hover-grid]`, and `[bma-protrait-grid]` plus matching `_item` / `-item` child aliases. WPBakery uses the canonical underscore names.
 
-Default visual behavior is based on `davidtours/layouts/sections/fancy-hover-grid.svg`:
+Default visual behavior is based on `balefire-reference/layouts/sections/fancy-hover-grid.svg`:
 
 - default tile: image, dark wash, bottom gradient, white title at bottom-left
 - hover/focus tile: full `#00338f` color overlay at 86.2% opacity
@@ -65,5 +65,5 @@ The parent grid's `bma-auto-grid` / `auto-grid-*` classes are styled by `compone
 
 ## Source attribution
 
-Reference mockup: `/Users/nusser/Herd/davidtours/layouts/sections/fancy-hover-grid.svg`.
-Color reference: David Tours blue `#00338f`.
+Reference mockup: `/Users/nusser/Herd/balefire-reference/layouts/sections/fancy-hover-grid.svg`.
+Color reference: the source site blue `#00338f`.

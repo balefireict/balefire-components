@@ -2,7 +2,7 @@
 /**
  * balefireict/component-case-study-compare — bootstrap.
  *
- * Defines a thin global function wrapper (keeps the original rockerbox
+ * Defines a thin global function wrapper (keeps the original the source theme
  * bma_compare_shortcode name so existing themes keep working), registers the
  * two compare shortcodes, and wires vc_map on vc_before_init.
  *
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 
 if ( ! function_exists( 'bma_compare_shortcode' ) ) {
 	/**
-	 * Original rockerbox global wrapper. Delegates to the component class.
+	 * Original the source theme global wrapper. Delegates to the component class.
 	 *
 	 * @param mixed       $atts      Shortcode attributes.
 	 * @param string|null $content   Unused (self-closing element).

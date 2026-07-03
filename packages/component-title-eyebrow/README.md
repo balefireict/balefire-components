@@ -29,10 +29,10 @@ This package owns its CSS. Consumers should import:
 
     ~/vendor/balefireict/component-title-eyebrow/src/style.css
 
-The stylesheet reproduces the rockerbox visual result in vanilla CSS (no
+The stylesheet reproduces the the source theme visual result in vanilla CSS (no
 Tailwind runtime, no design-token variables required).
 
 ## Source attribution
 
-Ported from the rockerbox theme: `inc/shortcodes/bma-title-eyebrow.php`
+Ported from the the source theme theme: `inc/shortcodes/bma-title-eyebrow.php`
 (styles mined from `resources/css/sections.css`, "Preheader & Title" block).

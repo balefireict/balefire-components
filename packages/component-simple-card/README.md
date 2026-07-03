@@ -1,7 +1,7 @@
 # component-simple-card
 
 BMA Simple Card — a text-only bordered card grid for WPBakery. Ported from the
-rockerbox balefire theme (`inc/shortcodes/bma-simple-card.php`).
+the source theme balefire theme (`inc/shortcodes/bma-simple-card.php`).
 
 ## What it is
 
@@ -17,7 +17,7 @@ title plus rich-text body inside a bordered box.
 - `[bma_simple_card title="…"]Body copy[/bma_simple_card]` — one card. Title via
   attribute; body is the enclosed (rich text) content.
 
-Original rockerbox global callback names are preserved as function wrappers
+Original the source theme global callback names are preserved as function wrappers
 (`bma_simple_card_grid_shortcode`, `bma_simple_card_shortcode`).
 
 ## WPBakery (Visual Composer) elements
@@ -48,5 +48,5 @@ This package owns its card-internal CSS. Consumers import:
 
 ## Source attribution
 
-Ported from rockerbox theme: `inc/shortcodes/bma-simple-card.php` and the
+Source: Balefire reference layouts`inc/shortcodes/bma-simple-card.php` and the
 `.bma-simple-card` rules in `resources/css/sections.css`.

@@ -54,7 +54,7 @@ that `WPBakeryShortCodesContainer::findChildrenShortcodes()` can find by name).
 
 ## Ported from
 
-`rockerbox/wp-content/themes/balefire/inc/shortcodes/bma-image-text-list.php`
+`the source theme: inc/shortcodes/bma-image-text-list.php`
 — same two shortcodes, same attributes, same inner-content cleanup rules.
 Renamed `WPBakeryShortCode_BMA_Image_Text_List` → `WPBakeryShortCode_BMA_ImageTextList`
 (removed underscores per PSR-4 namespace convention).
