@@ -1,7 +1,7 @@
 # balefireict/component-steps
 
 Numbered steps grid for WPBakery: a parent container of step cards, each with an
-icon, title and body. Ported from the rockerbox balefire theme.
+icon, title and body. Ported from the the source theme balefire theme.
 
 ## Shortcodes registered
 
@@ -42,5 +42,5 @@ The grid container classes (`.bma-auto-grid`, `.auto-grid-cols-N`,
 
 ## Source attribution
 
-Ported from rockerbox theme `inc/shortcodes/bma-steps.php` (card CSS from
+Source: Balefire reference layouts`inc/shortcodes/bma-steps.php` (card CSS from
 `resources/css/sections.css`, "Simple Steps Card" section).

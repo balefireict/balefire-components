@@ -48,4 +48,4 @@ the element, which wins over these classes. Use one or the other.
 ## CSS
 
 Consumer imports `~/vendor/balefireict/component-row-width/src/style.css`
-(or it's picked up automatically by the vmg auto-import Vite plugin).
+(or it's picked up automatically by the Balefire auto-import Vite plugin).

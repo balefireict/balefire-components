@@ -9,7 +9,7 @@ A parent/child WPBakery container pair:
 - `[bma_simple_img_title_column_grid columns="3" overlay_color="#84081c"]` — parent grid wrapper. Emits the shared `bma-auto-grid` markup.
 - `[bma_simple_img_title_column_grid_item image="123" title="Hop-on Casino Bus" url="/casino-bus/"]` — a single image tile.
 
-Default visual behavior is based on `davidtours/layouts/sections/simple-img-title-column-grid.svg`:
+Default visual behavior is based on `balefire-reference/layouts/sections/simple-img-title-column-grid.svg`:
 
 - default tile: image, dark bottom gradient, white 24px title near the bottom
 - hover/focus tile: full `#84081c` overlay at 70% opacity, centered 30px title
@@ -43,5 +43,5 @@ The parent grid's `bma-auto-grid` / `auto-grid-*` classes are styled by `compone
 
 ## Source attribution
 
-Reference mockup: `/Users/admin/Herd/davidtours/layouts/sections/simple-img-title-column-grid.svg`.
-Color reference: David Tours deep red `#84081c` (`--vmg-red-dark` / `--color-accent-hover`).
+Reference mockup: `/Users/admin/Herd/balefire-reference/layouts/sections/simple-img-title-column-grid.svg`.
+Color reference: the source site deep red `#84081c` (`--vmg-red-dark` / `--color-accent-hover`).

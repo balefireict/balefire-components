@@ -3,7 +3,7 @@
 Industry stat cards: a responsive grid of cards, each showing an icon, a title,
 and two stat pairs (value + label). White or dark card styles.
 
-Ported from rockerbox `inc/shortcodes/bma-card-stat.php`.
+Source: Balefire reference layouts`inc/shortcodes/bma-card-stat.php`.
 
 ## Shortcodes registered
 

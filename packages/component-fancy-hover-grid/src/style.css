@@ -1,7 +1,7 @@
 /**
  * balefireict/component-fancy-hover-grid.
  *
- * Three-column portrait image tiles based on David Tours layouts/sections/fancy-hover-grid.svg:
+ * Three-column portrait image tiles based on the source site layouts/sections/fancy-hover-grid.svg:
  * default state = image with a dark wash and bottom-left title; hover/focus state =
  * full color overlay while the title rises via margin-block-end.
  *

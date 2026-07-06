@@ -1,7 +1,7 @@
 # component-team-member-centered
 
 BMA Team Member (Centered) — a circular-photo team grid built from a WPBakery
-parent container plus repeatable member children. Ported from the rockerbox
+parent container plus repeatable member children. Ported from the the source theme
 balefire theme shortcode.
 
 ## What it is
@@ -22,7 +22,7 @@ render the individual member cards.
   - `name` — member name.
   - `role` — member role/title.
 
-Original rockerbox global functions `bma_team_grid_shortcode()` and
+Original the source theme global functions `bma_team_grid_shortcode()` and
 `bma_team_member_shortcode()` are preserved as thin wrappers in
 `src/bootstrap.php` so existing themes keep working.
 
@@ -51,5 +51,5 @@ NOT styled here — they are owned by the separate `component-auto-grid` package
 
 ## Source attribution
 
-Ported from rockerbox
+Source: Balefire reference layouts
 `wp-content/themes/balefire/inc/shortcodes/bma-team-member-centered.php`.

@@ -38,5 +38,5 @@ theme's `functions.php`.
 
 ## Ported from
 
-`rockerbox/wp-content/themes/balefire/inc/shortcodes/bma-href.php` — same
+`the source theme: inc/shortcodes/bma-href.php` — same
 function, restructured to the hybrid PSR-4 + global-wrappers pattern.

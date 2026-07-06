@@ -1,7 +1,7 @@
 /**
  * balefireict/component-simple-card — card internals.
  *
- * Vanilla CSS port of the Tailwind utility classes used by the rockerbox
+ * Vanilla CSS port of the Tailwind utility classes used by the the source theme
  * `.bma-simple-card` markup, plus the existing `.bma-simple-card` rule mined
  * from the theme's sections.css.
  *
@@ -32,7 +32,7 @@
 	gap: 0.5rem;
 }
 
-/* Ported from rockerbox sections.css (.bma-simple-card p.wp-block-paragraph) */
+/* Source: Balefire reference layouts.css (.bma-simple-card p.wp-block-paragraph) */
 .bma-simple-card p.wp-block-paragraph {
 	font-size: 20px;
 	padding-block: 0;

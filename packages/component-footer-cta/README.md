@@ -4,7 +4,7 @@ BMA Footer CTA — a centered footer call-to-action content block: optional
 preheader, title, body copy, and up to two buttons (a solid white primary with
 optional arrow, and an optional transparent secondary).
 
-Ported from the rockerbox balefire theme
+Ported from the the source theme balefire theme
 (`inc/shortcodes/bma-footer-cta.php`). The CTA button helpers from
 `inc/shortcodes/bma-cta-btn.php` (`bma_render_cta_btns`,
 `bma_render_cta_button`, `bma_cta_button_class`, `bma_cta_button_styles`) are
@@ -61,6 +61,6 @@ rules remain in the theme.
 
 ## Source attribution
 
-rockerbox `wp-content/themes/balefire/inc/shortcodes/bma-footer-cta.php`
+the source theme `wp-content/themes/balefire/inc/shortcodes/bma-footer-cta.php`
 (+ inlined `inc/shortcodes/bma-cta-btn.php`), CSS from
 `resources/css/sections.css`.

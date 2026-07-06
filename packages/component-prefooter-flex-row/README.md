@@ -2,7 +2,7 @@
 
 Full-bleed background CTA section: heading + WYSIWYG copy on the left, a big
 red CTA button with the business phone number under it on the right. Built
-from davidtours `layouts/sections/bg-cta.svg`.
+from the source site `layouts/sections/bg-cta.svg`.
 
 Shortcode: `[bma_prefooter_flex_row]`
 
@@ -26,7 +26,7 @@ located on `post_type == page`. It owns:
 | Open Button in New Tab | `acffg_prefooter_flex_row_button_new_tab` | `true_false` | Off |
 
 Everything except the toggle is hidden behind ACF conditional logic until the
-toggle is flipped on. Defaults are pre-filled from the David Tours reference
+toggle is flipped on. Defaults are pre-filled from the the source site reference
 SVG so the section renders correctly the moment an editor enables it; every
 field is overridable per page.
 

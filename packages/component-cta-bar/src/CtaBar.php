@@ -3,7 +3,7 @@
  * BMA CTA Bar — [bma_cta_bar].
  *
  * Solid-background two-column CTA bar: heading + subtext on the left, a button
- * on the right. Built from davidtours layouts/sections printable-schedule mock.
+ * on the right. Source: Balefire reference layouts.
  *
  * Owns its full-width background; inner content is capped at 1050px centered to
  * align with sibling card grids. Drop in a stretch row for full-bleed.

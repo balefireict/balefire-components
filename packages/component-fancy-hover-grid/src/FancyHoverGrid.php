@@ -250,6 +250,10 @@ final class FancyHoverGrid {
 	 * Resolve img/title/text/url for a taxonomy term from its Relationship Info
 	 * ACF fields, with fallbacks to the term name / description / archive link.
 	 *
+	 * The ACF field names are filterable via bma_fancy_hover_grid_term_fields
+	 * so non-Balefire sites can use their own naming convention. Defaults
+	 * keep backward compat with the original vmg_ field names.
+	 *
 	 * @param \WP_Term $term Source term.
 	 * @return array{image:mixed,title:string,text:string,url:string}
 	 */
@@ -257,22 +261,40 @@ final class FancyHoverGrid {
 		$acf      = function_exists( 'get_field' );
 		$term_ref = $term->taxonomy . '_' . $term->term_id;
 
+		/**
+		 * Filter the ACF field names used when resolving term tiles.
+		 *
+		 * @param array $fields {
+		 *     @type string $image_field Term image field name.
+		 *     @type string $title_field Term title field name.
+		 *     @type string $text_field  Term text/description field name.
+		 * }
+		 */
+		$field_names = apply_filters(
+			'bma_fancy_hover_grid_term_fields',
+			array(
+				'image_field' => 'vmg_relationship_image',
+				'title_field' => 'vmg_relationship_title',
+				'text_field'  => 'vmg_relationship_content',
+			)
+		);
+
 		$image = '';
-		if ( $acf ) {
-			$image = self::acfImageValue( get_field( 'vmg_relationship_image', $term_ref ) );
+		if ( $acf && ! empty( $field_names['image_field'] ) ) {
+			$image = self::acfImageValue( get_field( $field_names['image_field'], $term_ref ) );
 		}
 
 		$title = '';
-		if ( $acf ) {
-			$title = trim( (string) get_field( 'vmg_relationship_title', $term_ref ) );
+		if ( $acf && ! empty( $field_names['title_field'] ) ) {
+			$title = trim( (string) get_field( $field_names['title_field'], $term_ref ) );
 		}
 		if ( '' === $title ) {
 			$title = $term->name;
 		}
 
 		$text = '';
-		if ( $acf ) {
-			$text = trim( wp_strip_all_tags( (string) get_field( 'vmg_relationship_content', $term_ref ) ) );
+		if ( $acf && ! empty( $field_names['text_field'] ) ) {
+			$text = trim( wp_strip_all_tags( (string) get_field( $field_names['text_field'], $term_ref ) ) );
 		}
 		if ( '' === $text ) {
 			$text = trim( wp_strip_all_tags( (string) $term->description ) );
@@ -542,10 +564,17 @@ final class FancyHoverGrid {
 	public static function register(): void {
 		add_shortcode( 'bma_fancy_hover_grid', 'bma_fancy_hover_grid_shortcode' );
 		add_shortcode( 'bma_fancy_hover_grid_item', 'bma_fancy_hover_grid_item_shortcode' );
+		// Correctly-spelled aliases (primary).
+		add_shortcode( 'bma_portrait_grid', 'bma_fancy_hover_grid_shortcode' );
+		add_shortcode( 'bma_portrait_grid_item', 'bma_fancy_hover_grid_item_shortcode' );
+		// Legacy typo aliases — kept for backward compat with existing content.
 		add_shortcode( 'bma_protrait_grid', 'bma_fancy_hover_grid_shortcode' );
 		add_shortcode( 'bma_protrait_grid_item', 'bma_fancy_hover_grid_item_shortcode' );
+		// Legacy hyphenated aliases.
 		add_shortcode( 'bma-fancy-hover-grid', 'bma_fancy_hover_grid_shortcode' );
 		add_shortcode( 'bma-fancy-hover-grid-item', 'bma_fancy_hover_grid_item_shortcode' );
+		add_shortcode( 'bma-portrait-grid', 'bma_fancy_hover_grid_shortcode' );
+		add_shortcode( 'bma-portrait-grid-item', 'bma_fancy_hover_grid_item_shortcode' );
 		add_shortcode( 'bma-protrait-grid', 'bma_fancy_hover_grid_shortcode' );
 		add_shortcode( 'bma-protrait-grid-item', 'bma_fancy_hover_grid_item_shortcode' );
 	}

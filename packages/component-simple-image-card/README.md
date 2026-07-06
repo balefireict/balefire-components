@@ -17,7 +17,7 @@ A parent/child container pair:
 - `bma_simple_image_card` (child card)
 
 Global function wrappers `bma_simple_image_card_grid_shortcode()` and
-`bma_simple_image_card_shortcode()` are kept (original rockerbox names) for
+`bma_simple_image_card_shortcode()` are kept (original the source theme names) for
 backward compatibility.
 
 ## WPBakery elements
@@ -46,6 +46,6 @@ The parent's `bma-auto-grid` / `auto-grid-*` classes are styled by the separate
 
 ## Source attribution
 
-Ported from rockerbox balefire theme:
+Source: Balefire reference layouts
 `inc/shortcodes/bma-simple-image-card.php` (markup) and
 `resources/css/sections.css` (`.bma-simple-image-card` rules).

@@ -2,7 +2,7 @@
 /**
  * balefireict/component-image — bootstrap.
  *
- * Defines thin global function wrappers (keeping the original rockerbox
+ * Defines thin global function wrappers (keeping the original the source theme
  * global names so existing themes keep working), registers the [bma_image]
  * shortcode, and wires vc_map on vc_before_init.
  *

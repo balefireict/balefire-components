@@ -1,7 +1,7 @@
 # component-duo-blog
 
 Latest blog posts rendered as large image-cover cards in a 2-column grid.
-Built from `davidtours/layouts/sections/duo-blog.svg`.
+Built from `balefire-reference/layouts/sections/duo-blog.svg`.
 
 Each card: featured image fill, dark wash + bottom gradient, white
 semibold title bottom-left, "Read More" button (`#5689e3`). The whole
@@ -34,6 +34,6 @@ classes). 1 column below 782px, 2 columns above.
 ## CSS
 
 `src/style.css` — consumer theme imports it via the Vite
-`@balefire-component-styles` marker (davidtours) or a manual `@import`.
+`@balefire-component-styles` marker (the source site) or a manual `@import`.
 No theme design-token lookups; explicit hex per monorepo rules.
 Cards keep a `500 / 303` aspect ratio from the SVG reference.

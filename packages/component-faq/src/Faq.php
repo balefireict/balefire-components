@@ -17,7 +17,7 @@
  * add_shortcode, vc_map, and the WPBakeryShortCodesContainer subclass are
  * also wired there.
  *
- * Ported from rockerbox balefire theme: inc/shortcodes/bma-faq.php.
+ * Source: Balefire reference layouts.php.
  *
  * @package Balefire\Component\Faq
  */

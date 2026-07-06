@@ -14,7 +14,7 @@
  * bootstrap.php. add_shortcode, vc_map, and the WPBakeryShortCodesContainer
  * subclass are also wired there.
  *
- * Ported from rockerbox theme inc/shortcodes/bma-simple-card.php.
+ * Source: Balefire reference layouts.php.
  *
  * @package Balefire\Component\SimpleCard
  */

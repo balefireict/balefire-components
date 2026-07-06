@@ -7,7 +7,7 @@
  * markup is available publicly via PostCard::render( $post_id ) for
  * blog archives / search results / other consumers.
  *
- * Shortcode tag: [latest_blog] (rockerbox original) + [bma_latest_blog] alias.
+ * Shortcode tag: [latest_blog] (the source theme original) + [bma_latest_blog] alias.
  *
  * Source of truth class. Global function wrapper and vc_map wiring live
  * in bootstrap.php.
@@ -78,11 +78,14 @@ final class LatestBlog {
 	}
 
 	/**
-	 * Register both [latest_blog] and [bma_latest_blog] shortcodes.
+	 * Register the shortcode.
+	 *
+	 * bma_latest_blog is the primary tag; latest_blog is kept as a legacy
+	 * alias for backward compat with existing content.
 	 */
 	public static function register(): void {
-		add_shortcode( 'latest_blog', array( self::class, 'render' ) );
 		add_shortcode( 'bma_latest_blog', array( self::class, 'render' ) );
+		add_shortcode( 'latest_blog', array( self::class, 'render' ) );
 	}
 
 	/**

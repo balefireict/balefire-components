@@ -15,7 +15,7 @@ padding — wrap it in a `vc_row` for background, spacing, or an id.
   preserves the gradient proportions.
 
 Global function wrapper `bma_hr_shortcode( $atts )` is preserved from the
-original rockerbox source for themes that call it directly.
+original the source theme source for themes that call it directly.
 
 ## VC elements
 
@@ -34,9 +34,9 @@ This package owns its CSS. Consumers must import:
 ```
 
 It only sets `display: flex; justify-content: center` on `.bma-hr` (the
-rockerbox markup achieved this with the Tailwind `flex justify-center`
+the source theme markup achieved this with the Tailwind `flex justify-center`
 utilities; there were no dedicated `.bma-hr` rules in the theme CSS).
 
 ## Source attribution
 
-Ported from rockerbox `inc/shortcodes/bma-hr.php`.
+Source: Balefire reference layouts`inc/shortcodes/bma-hr.php`.

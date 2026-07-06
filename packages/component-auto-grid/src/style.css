@@ -1,7 +1,7 @@
 /* ================================================================
  * balefireict/component-auto-grid — src/style.css
  *
- * Shared responsive grid utilities used by several rockerbox card
+ * Shared responsive grid utilities used by several the source theme card
  * shortcodes (simple-card, steps, card-stat, team-member-centered,
  * simple-image-card). Ported from balefire theme resources/css
  * (sections.css auto-grid block + global.css / custom.css).
@@ -20,7 +20,7 @@
  * ================================================================ */
 
 /* ---- Base wrapper: flex-wrap with centered last row ---- */
-/* In the rockerbox markup the flex/justify/gap came from Tailwind
+/* In the the source theme markup the flex/justify/gap came from Tailwind
    utilities (flex flex-wrap justify-center gap-6). Those utilities are
    stripped in the ported markup, so reproduce them here on the semantic
    class. The gap mirrors --auto-grid-gap so cols math and visual gap match. */

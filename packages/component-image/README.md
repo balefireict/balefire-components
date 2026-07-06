@@ -4,7 +4,7 @@ BMA Image — a single image rendered inside a `<figure class="bma-image">` with
 controls for object-fit, crop position (object-position), aspect ratio, and
 optional rounded corners. WPBakery (WPBakery Page Builder) element.
 
-Ported from rockerbox `inc/shortcodes/bma-image-text.php` (the `[bma_image]`
+Source: Balefire reference layouts`inc/shortcodes/bma-image-text.php` (the `[bma_image]`
 element). The original expressed fit/crop/aspect/rounded as Tailwind utility
 classes; this package emits semantic modifier classes and ships the vanilla CSS
 that reproduces the same visual result.
@@ -59,7 +59,7 @@ height:100% so aspect/fit behave identically when linked.
 
 ## Global function wrappers
 
-The original rockerbox global names are preserved (via `function_exists`
+The original the source theme global names are preserved (via `function_exists`
 guards in `src/bootstrap.php`) so existing themes keep working:
 
 - `bma_image_shortcode( array $atts ): string`
@@ -87,5 +87,5 @@ No Tailwind color/space tokens are referenced. The rounded-corner radius uses
 
 ## Source attribution
 
-rockerbox `wp-content/themes/balefire/inc/shortcodes/bma-image-text.php` and the
+the source theme `wp-content/themes/balefire/inc/shortcodes/bma-image-text.php` and the
 `.bma-image` rule in `resources/css/sections.css`.

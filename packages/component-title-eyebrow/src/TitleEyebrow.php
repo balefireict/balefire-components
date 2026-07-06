@@ -2,7 +2,7 @@
 /**
  * BMA Title + Eyebrow — section heading with a small uppercase eyebrow above it.
  *
- * Ported from rockerbox theme: inc/shortcodes/bma-title-eyebrow.php
+ * Source: Balefire reference layouts.php
  *
  * @package Balefire\Component\TitleEyebrow
  */

@@ -14,7 +14,7 @@
  * bma_portrait_slider_wrap) are defined in bootstrap.php. add_shortcode,
  * vc_map, and the WPBakeryShortCodesContainer subclass are also wired there.
  *
- * Ported from rockerbox theme: inc/shortcodes/bma-industry-slider.php.
+ * Source: Balefire reference layouts.php.
  *
  * @package Balefire\Component\PortraitSlider
  */

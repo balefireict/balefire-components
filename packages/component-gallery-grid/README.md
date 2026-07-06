@@ -42,7 +42,7 @@ Ships `acf-json/group_acffg_gallery_grid.json` — a "Gallery Grid" field group
 with one Gallery field named `acffg_gallery_grid` (return format: Image Array),
 located on `page` by default. Consumers can extend the location rule. Loads
 under the standard `BALEFIRE_COMPONENTS_LOAD_ACF_JSON` gate (true in David
-Tours / vmg).
+Tours / Balefire).
 
 ## Disabling the lightbox (small images)
 

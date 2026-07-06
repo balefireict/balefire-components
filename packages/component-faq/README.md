@@ -52,5 +52,5 @@ answer block, and `.bma-bg-dark` overrides.
 
 ## Source attribution
 
-Ported from the rockerbox balefire theme:
+Ported from the the source theme balefire theme:
 `inc/shortcodes/bma-faq.php` (PHP) and `resources/css/sections.css` (section 14, CSS).

@@ -16,7 +16,7 @@
  * bootstrap.php. add_shortcode, vc_map, and the WPBakeryShortCodesContainer
  * subclass are also wired there.
  *
- * Ported from rockerbox inc/shortcodes/bma-card-stat.php.
+ * Source: Balefire reference layouts.php.
  *
  * @package Balefire\Component\CardStat
  */

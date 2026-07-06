@@ -8,7 +8,7 @@ WPBakery element (no enclosed content), attribute driven.
 
 - `[bma_compare left_icon="" left_title="" left_body="" right_icon="" right_title="" right_body=""]`
 - `[bma_compare_cards ...]` — explicit alias; same renderer, same attributes
-- Global function: `bma_compare_shortcode()` (original rockerbox name, kept for back-compat)
+- Global function: `bma_compare_shortcode()` (original the source theme name, kept for back-compat)
 - WPBakery `vc_map` for both shortcodes ("BMA Case Study Compare" and "BMA Compare Card Break")
 
 Icons accept a numeric attachment id or a full URL. Bodies allow line breaks,
@@ -22,7 +22,7 @@ Icons accept a numeric attachment id or a full URL. Bodies allow line breaks,
 - `CaseStudyCompare::vcMap()` — vc_map for both (called on `vc_before_init`)
 
 The icon-card render helpers (`bma_render_icon_card` / `bma_icon_card_icon_html`)
-from rockerbox `inc/shortcodes/bma-icon-card.php` are **inlined** here as private
+from the source theme `inc/shortcodes/bma-icon-card.php` are **inlined** here as private
 static methods (the only logic this component needs). When a host theme defines
 the matching global functions, those globals are preferred so the theme stays the
 source of truth.
@@ -64,6 +64,6 @@ The bootstrap is auto-loaded by Composer (`autoload.files`).
 
 ## Ported from
 
-`rockerbox/wp-content/themes/balefire/inc/shortcodes/bma-case-study-compare.php`
+`the source theme: inc/shortcodes/bma-case-study-compare.php`
 — same two shortcodes, same vc_map params, same attribute handling and escaping.
 Inlines the needed helpers from `inc/shortcodes/bma-icon-card.php`.

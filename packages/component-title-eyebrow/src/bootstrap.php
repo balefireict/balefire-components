@@ -2,7 +2,7 @@
 /**
  * balefireict/component-title-eyebrow — bootstrap.
  *
- * Defines a thin global function wrapper that keeps the original rockerbox
+ * Defines a thin global function wrapper that keeps the original the source theme
  * shortcode-callback name working, registers the shortcode, and wires vc_map
  * on vc_before_init.
  *
@@ -19,7 +19,7 @@ if ( ! function_exists( 'bma_title_eyebrow_shortcode' ) ) {
 	/**
 	 * Programmatic equivalent of do_shortcode('[bma_title_eyebrow ...]').
 	 *
-	 * Keeps the original rockerbox global callback name so existing themes
+	 * Keeps the original the source theme global callback name so existing themes
 	 * referencing it keep working.
 	 *
 	 * @param array $atts Shortcode attributes.

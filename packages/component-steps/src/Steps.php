@@ -17,7 +17,7 @@
  * bma_step_icon_shortcode) are defined in bootstrap.php. add_shortcode,
  * vc_map, and the WPBakeryShortCodesContainer subclass are also wired there.
  *
- * Source: rockerbox theme inc/shortcodes/bma-steps.php.
+ * Source: the source theme theme inc/shortcodes/bma-steps.php.
  *
  * @package Balefire\Component\Steps
  */

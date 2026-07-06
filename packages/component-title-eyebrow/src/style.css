@@ -1,7 +1,7 @@
 /**
  * balefireict/component-title-eyebrow — styles.
  *
- * Ported from rockerbox theme resources/css/sections.css ("Preheader & Title"
+ * Source: Balefire reference layouts.css ("Preheader & Title"
  * block). Tailwind utilities that were on the markup (font-semibold, mb-1.5,
  * max-w-3xl, block, mx-auto, ml-auto, text-center) are folded into the
  * semantic classes below so no Tailwind runtime is required. Design tokens
