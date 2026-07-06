@@ -297,30 +297,15 @@
 }
 
 /* Loading spinner — shown inside the empty track until the htmx fragment
-   swaps in. Color rides on currentColor (brand blue). */
+   swaps in. The SVG self-animates (SMIL rotate); fill is baked in. */
 .reviews-slider__loading {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 160px;
-    color: hsl(228, 97%, 42%);
 }
 
 .reviews-slider__spinner {
     width: 40px;
     height: 40px;
-    transform-origin: 50% 50%;
-    animation: reviews-slider-spin 0.5s infinite linear;
-}
-
-@keyframes reviews-slider-spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .reviews-slider__spinner {
-        animation-duration: 1.5s;
-    }
 }
