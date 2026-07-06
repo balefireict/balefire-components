@@ -107,6 +107,7 @@ final class Buttons {
 				'style'       => 'primary',
 				'size'        => 'md',
 				'arrow'       => 'false',
+				'new_tab'     => 'false',
 				'text_color'  => 'default',
 				'icon'        => '',
 				'icon_custom' => '',
@@ -168,7 +169,9 @@ final class Buttons {
 		}
 
 		$is_external = self::isExternalUrl( $url );
-		$target_attr = $is_external ? ' target="_blank" rel="noopener noreferrer"' : '';
+		$force_new_tab = filter_var( $atts['new_tab'], FILTER_VALIDATE_BOOLEAN );
+		$opens_new_tab = $force_new_tab || $is_external;
+		$target_attr = $opens_new_tab ? ' target="_blank" rel="noopener noreferrer"' : '';
 
 		return sprintf(
 			'<a href="%s" class="%s"%s>%s</a>',
@@ -357,6 +360,17 @@ final class Buttons {
 			),
 			array(
 				'type'       => 'dropdown',
+				'heading'    => __( 'Open in New Window', 'balefire' ),
+				'param_name' => 'new_tab',
+				'value'      => array(
+					__( 'No', 'balefire' )  => 'false',
+					__( 'Yes', 'balefire' ) => 'true',
+				),
+				'std'        => 'false',
+				'description' => __( 'Force the link to open in a new tab. External links always open in a new tab regardless of this setting.', 'balefire' ),
+			),
+			array(
+				'type'       => 'dropdown',
 				'heading'    => __( 'Style', 'balefire' ),
 				'param_name' => 'style',
 				'value'      => $style_choices,
@@ -512,6 +526,18 @@ final class Buttons {
 						'heading'    => __( 'URL', 'balefire' ),
 						'param_name' => 'url',
 						'dependency' => array( 'element' => 'type', 'value' => array( 'default' ) ),
+					),
+					array(
+						'type'        => 'dropdown',
+						'heading'     => __( 'Open in New Window', 'balefire' ),
+						'param_name'  => 'new_tab',
+						'value'       => array(
+							__( 'No', 'balefire' )  => 'false',
+							__( 'Yes', 'balefire' ) => 'true',
+						),
+						'std'         => 'false',
+						'description' => __( 'Force the link to open in a new tab. External links always open in a new tab regardless of this setting.', 'balefire' ),
+						'dependency'  => array( 'element' => 'type', 'value' => array( 'default' ) ),
 					),
 					array(
 						'type'       => 'dropdown',
