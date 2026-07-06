@@ -512,7 +512,21 @@ final class ReviewsSlider {
 					hx-get="<?php echo esc_url( $fragment_url ); ?>"
 					hx-trigger="load once"
 					hx-swap="innerHTML"
-				></div>
+				>
+					<?php $spinner_id = uniqid( 'rs-grad-' ); // gradient id must be unique per slider instance ?>
+					<div class="reviews-slider__loading" role="status">
+						<svg class="reviews-slider__spinner" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+							<defs>
+								<linearGradient id="<?php echo esc_attr( $spinner_id ); ?>">
+									<stop offset="0%" stop-color="currentColor" stop-opacity="1"/>
+									<stop offset="100%" stop-color="currentColor" stop-opacity="0.25"/>
+								</linearGradient>
+							</defs>
+							<circle cx="10" cy="10" r="8" stroke-width="2" stroke="url(#<?php echo esc_attr( $spinner_id ); ?>)"/>
+						</svg>
+						<span class="screen-reader-text"><?php esc_html_e( 'Loading reviews…', 'balefire' ); ?></span>
+					</div>
+				</div>
 			</div>
 
 			<button type="button" class="reviews-slider__nav reviews-slider__prev" aria-label="<?php esc_attr_e( 'Previous review', 'balefire' ); ?>">
