@@ -12,10 +12,15 @@
             "options": {
                 "symlink": true
             }
+        },
+        {
+            "type": "vcs",
+            "url": "git@github.com:balefireict/bma-form-monitor.git"
         }
     ],
     "require": {
         "php": ">=8.1",
+        "balefireict/bma-form-monitor": "dev-main",
         "balefireict/component-accordion-faq": "dev-main",
         "balefireict/component-arrow": "dev-main",
         "balefireict/component-brand-icon-cards": "dev-main",
