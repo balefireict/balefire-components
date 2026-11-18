@@ -345,6 +345,7 @@ final class Buttons {
 					__( 'Phone (icon + number)', 'balefire' ) => 'phone',
 				),
 				'std'         => 'default',
+				'settings'    => ['default' => 'default'],
 				'admin_label' => true,
 			),
 			array(
@@ -367,6 +368,7 @@ final class Buttons {
 					__( 'Yes', 'balefire' ) => 'true',
 				),
 				'std'        => 'false',
+				'settings'   => ['default' => 'false'],
 				'description' => __( 'Force the link to open in a new tab. External links always open in a new tab regardless of this setting.', 'balefire' ),
 			),
 			array(
@@ -375,6 +377,7 @@ final class Buttons {
 				'param_name' => 'style',
 				'value'      => $style_choices,
 				'std'        => 'primary',
+				'settings'   => ['default' => 'primary'],
 			),
 			array(
 				'type'       => 'dropdown',
@@ -382,6 +385,7 @@ final class Buttons {
 				'param_name' => 'size',
 				'value'      => $size_choices,
 				'std'        => 'md',
+				'settings'   => ['default' => 'md'],
 			),
 			array(
 				'type'       => 'dropdown',
@@ -392,6 +396,7 @@ final class Buttons {
 					__( 'Yes', 'balefire' ) => 'true',
 				),
 				'std'        => 'false',
+				'settings'   => ['default' => 'false'],
 			),
 			array(
 				'type'       => 'dropdown',
@@ -399,6 +404,7 @@ final class Buttons {
 				'param_name' => 'text_color',
 				'value'      => $text_color_choices,
 				'std'        => 'default',
+				'settings'   => ['default' => 'default'],
 			),
 			array(
 				'type'       => 'dropdown',
@@ -406,6 +412,7 @@ final class Buttons {
 				'param_name' => 'icon',
 				'value'      => $icon_choices,
 				'std'        => '',
+				'settings'   => ['default' => ''],
 			),
 			array(
 				'type'        => 'attach_image',
@@ -484,6 +491,7 @@ final class Buttons {
 							__( 'Right', 'balefire' )  => 'right',
 						),
 						'std'        => 'center',
+						'settings'   => ['default' => 'center'],
 					),
 				),
 			)
@@ -511,6 +519,7 @@ final class Buttons {
 							__( 'Phone (icon + number)', 'balefire' ) => 'phone',
 						),
 						'std'         => 'default',
+						'settings'    => ['default' => 'default'],
 						'description' => __( 'Phone reads the site-wide acffg_phone field and renders a tel:+1- link. The button fields below are hidden for Phone.', 'balefire' ),
 						'admin_label' => true,
 					),
@@ -536,6 +545,7 @@ final class Buttons {
 							__( 'Yes', 'balefire' ) => 'true',
 						),
 						'std'         => 'false',
+						'settings'    => ['default' => 'false'],
 						'description' => __( 'Force the link to open in a new tab. External links always open in a new tab regardless of this setting.', 'balefire' ),
 						'dependency'  => array( 'element' => 'type', 'value' => array( 'default' ) ),
 					),
@@ -545,6 +555,7 @@ final class Buttons {
 						'param_name' => 'style',
 						'value'      => $style_choices,
 						'std'        => 'primary',
+						'settings'   => ['default' => 'primary'],
 						'dependency' => array( 'element' => 'type', 'value' => array( 'default' ) ),
 					),
 					array(
@@ -553,6 +564,7 @@ final class Buttons {
 						'param_name' => 'size',
 						'value'      => $size_choices,
 						'std'        => 'md',
+						'settings'   => ['default' => 'md'],
 						'dependency' => array( 'element' => 'type', 'value' => array( 'default' ) ),
 					),
 					array(
@@ -564,6 +576,7 @@ final class Buttons {
 							__( 'Yes', 'balefire' ) => 'true',
 						),
 						'std'        => 'false',
+						'settings'   => ['default' => 'false'],
 						'dependency' => array( 'element' => 'type', 'value' => array( 'default' ) ),
 					),
 					array(
@@ -572,6 +585,7 @@ final class Buttons {
 						'param_name' => 'text_color',
 						'value'      => $text_color_choices,
 						'std'        => 'default',
+						'settings'   => ['default' => 'default'],
 						'dependency' => array( 'element' => 'type', 'value' => array( 'default' ) ),
 					),
 					array(
@@ -580,6 +594,7 @@ final class Buttons {
 						'param_name' => 'icon',
 						'value'      => $icon_choices,
 						'std'        => '',
+						'settings'   => ['default' => ''],
 						'dependency' => array( 'element' => 'type', 'value' => array( 'default' ) ),
 					),
 					array(

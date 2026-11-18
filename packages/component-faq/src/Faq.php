@@ -230,6 +230,7 @@ final class Faq {
 						'heading'    => __( 'Title', 'balefire' ),
 						'param_name' => 'title',
 						'std'        => 'Frequently Asked Questions',
+						'settings'   => ['default' => 'Frequently Asked Questions'],
 					),
 					array(
 						'type'       => 'dropdown',
@@ -239,6 +240,7 @@ final class Faq {
 							__( 'No borders', 'balefire' ) => 'no-borders',
 						),
 						'std'        => 'no-borders',
+						'settings'   => ['default' => 'no-borders'],
 					),
 				),
 			)

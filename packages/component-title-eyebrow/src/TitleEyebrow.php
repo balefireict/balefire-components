@@ -130,6 +130,7 @@ final class TitleEyebrow {
 							__( 'Right', 'balefire' )  => 'right',
 						),
 						'std'        => 'center',
+						'settings'   => ['default' => 'center'],
 					),
 
 					array(
@@ -141,6 +142,7 @@ final class TitleEyebrow {
 							__( 'White', 'balefire' )              => 'white',
 						),
 						'std'        => 'default',
+						'settings'   => ['default' => 'default'],
 					),
 
 				),

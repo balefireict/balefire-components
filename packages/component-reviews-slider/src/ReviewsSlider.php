@@ -139,6 +139,7 @@ final class ReviewsSlider {
 							__( 'The Knot', 'balefire' )    => 'theknot',
 						),
 						'std'        => '',
+						'settings'   => ['default' => ''],
 					),
 					array(
 						'type'        => 'textfield',
@@ -157,6 +158,7 @@ final class ReviewsSlider {
 							__( '3 stars and up', 'balefire' ) => '3',
 						),
 						'std'        => '',
+						'settings'   => ['default' => ''],
 					),
 					array(
 						'type'        => 'textfield',
@@ -174,6 +176,7 @@ final class ReviewsSlider {
 							__( 'Random', 'balefire' )       => 'rand',
 						),
 						'std'        => 'date',
+						'settings'   => ['default' => 'date'],
 					),
 					array(
 						'type'       => 'checkbox',

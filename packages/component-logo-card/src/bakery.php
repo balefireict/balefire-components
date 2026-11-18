@@ -45,6 +45,7 @@ vc_map(
 				'param_name' => 'columns',
 				'value'      => $column_choices,
 				'std'        => (string) \Balefire\Component\LogoCard\Renderer::DEFAULT_COLUMNS,
+				'settings'   => ['default' => (string) \Balefire\Component\LogoCard\Renderer::DEFAULT_COLUMNS],
 			),
 			array(
 				'type'       => 'el_id',

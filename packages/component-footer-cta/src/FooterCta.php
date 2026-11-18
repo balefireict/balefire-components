@@ -358,6 +358,7 @@ final class FooterCta {
 						'param_name'  => 'btn1_arrow',
 						'value'       => array( __( 'Show arrow', 'balefire' ) => 'true' ),
 						'std'         => 'false',
+						'settings'    => ['default' => 'false'],
 						'description' => __( 'First button is always solid white.', 'balefire' ),
 						'group'       => __( 'Buttons', 'balefire' ),
 					),

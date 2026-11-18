@@ -193,6 +193,7 @@ final class SimpleTextCard {
 							__( 'Right', 'balefire' )  => 'right',
 						),
 						'std'        => 'left',
+						'settings'   => ['default' => 'left'],
 						'group'      => __( 'Layout', 'balefire' ),
 					),
 					array(

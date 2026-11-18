@@ -226,6 +226,7 @@ final class CardStat {
 						'param_name' => 'columns',
 						'value'      => array( '3', '1', '2', '4', '5' ),
 						'std'        => '3',
+						'settings'   => ['default' => '3'],
 					),
 				),
 			)
@@ -282,6 +283,7 @@ final class CardStat {
 							__( 'Dark', 'balefire' )  => 'dark',
 						),
 						'std'        => 'white',
+						'settings'   => ['default' => 'white'],
 					),
 					array(
 						'type'        => 'textfield',

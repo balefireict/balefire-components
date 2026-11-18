@@ -188,6 +188,7 @@ final class ImageTextList {
 							__( 'White', 'balefire' )   => 'white',
 						),
 						'std'        => 'default',
+						'settings'   => ['default' => 'default'],
 					),
 				),
 			)

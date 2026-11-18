@@ -170,6 +170,7 @@ final class TeamMemberCentered {
 						'param_name' => 'columns',
 						'value'      => array( '3', '2', '4', '5', '6' ),
 						'std'        => '3',
+						'settings'   => ['default' => '3'],
 					),
 					array(
 						'type'       => 'textfield',

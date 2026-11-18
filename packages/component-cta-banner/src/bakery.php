@@ -54,6 +54,7 @@ vc_map(
                     __( 'Black', 'balefire-components' )                         => 'black',
                 ],
                 'std'         => 'white',
+                'settings'    => ['default' => 'white'],
             ],
             [
                 'type'        => 'dropdown',
@@ -64,6 +65,7 @@ vc_map(
                     __( 'New tab', 'balefire-components' )  => '_blank',
                 ],
                 'std'         => '',
+                'settings'    => ['default' => ''],
             ],
             [
                 'type'        => 'dropdown',
@@ -74,6 +76,7 @@ vc_map(
                     __( 'Left', 'balefire-components' )   => 'left',
                 ],
                 'std'         => 'center',
+                'settings'    => ['default' => 'center'],
             ],
             [
                 'type'        => 'dropdown',
@@ -85,6 +88,7 @@ vc_map(
                     __( 'Light', 'balefire-components' )    => 'light',
                 ],
                 'std'         => 'gradient',
+                'settings'    => ['default' => 'gradient'],
             ],
             [
                 'type'        => 'textfield',

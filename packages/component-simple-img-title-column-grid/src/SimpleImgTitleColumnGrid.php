@@ -171,6 +171,7 @@ final class SimpleImgTitleColumnGrid {
 						'param_name' => 'columns',
 						'value'      => array( '3', '2', '4', '5', '6' ),
 						'std'        => '3',
+						'settings'   => ['default' => '3'],
 					),
 					array(
 						'type'       => 'dropdown',
@@ -182,6 +183,7 @@ final class SimpleImgTitleColumnGrid {
 							'48px' => '12',
 						),
 						'std'        => '6',
+						'settings'   => ['default' => '6'],
 					),
 					array(
 						'type'        => 'textfield',
@@ -239,6 +241,7 @@ final class SimpleImgTitleColumnGrid {
 							'New tab'  => '_blank',
 						),
 						'std'        => '_self',
+						'settings'   => ['default' => '_self'],
 					),
 					array(
 						'type'        => 'textfield',

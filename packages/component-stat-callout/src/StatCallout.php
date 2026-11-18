@@ -167,6 +167,7 @@ final class StatCallout {
 						'param_name' => 'columns',
 						'value'      => $column_choices,
 						'std'        => (string) self::DEFAULT_COLUMNS,
+						'settings'   => ['default' => (string) self::DEFAULT_COLUMNS],
 					),
 					array(
 						'type'       => 'textfield',

@@ -209,6 +209,7 @@ final class CtaBar {
 							__( 'New tab', 'balefire' )     => '_blank',
 						),
 						'std'        => '',
+						'settings'   => ['default' => ''],
 					),
 					array(
 						'type'       => 'dropdown',
@@ -216,6 +217,7 @@ final class CtaBar {
 						'param_name' => 'icon_before',
 						'value'      => $icon_choices,
 						'std'        => '',
+						'settings'   => ['default' => ''],
 					),
 					array(
 						'type'        => 'attach_image',
@@ -229,6 +231,7 @@ final class CtaBar {
 						'param_name' => 'icon_after',
 						'value'      => $icon_choices,
 						'std'        => '',
+						'settings'   => ['default' => ''],
 					),
 					array(
 						'type'        => 'attach_image',

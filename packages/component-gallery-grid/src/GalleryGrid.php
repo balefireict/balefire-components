@@ -216,6 +216,7 @@ final class GalleryGrid {
 							'Full'     => 'full',
 						),
 						'std'         => 'medium',
+						'settings'    => ['default' => 'medium'],
 					),
 					array(
 						'type'        => 'dropdown',
@@ -227,6 +228,7 @@ final class GalleryGrid {
 							__( 'Yes', 'balefire' ) => 'true',
 						),
 						'std'         => '',
+						'settings'    => ['default' => ''],
 						'admin_label' => true,
 						'description' => __( 'Skip the lightbox for this element. Auto falls back to the page\'s Disable Lightbox toggle (acffg_gallery_grid_disable_lightbox); Yes forces it off (plain images, no lightbox hooks); No forces it on. Hand-writing the shortcode also works: [bma_gallery_grid disable_lightbox="true"].', 'balefire' ),
 					),

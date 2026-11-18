@@ -119,6 +119,7 @@ final class LatestBlog {
 							__( 'Yes', 'balefire' ) => 'true',
 						),
 						'std'         => '',
+						'settings'    => ['default' => ''],
 						'description' => __( 'Render the category pill above the title.', 'balefire' ),
 					),
 				),

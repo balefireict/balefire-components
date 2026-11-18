@@ -257,6 +257,7 @@ final class ImageTitleColumns {
 							__( 'New Window', 'balefire' )  => 'new',
 						),
 						'std'         => 'site',
+						'settings'    => ['default' => 'site'],
 						'dependency'  => array(
 							'element'   => 'url',
 							'not_empty' => true,

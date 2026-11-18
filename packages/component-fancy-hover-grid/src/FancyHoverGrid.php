@@ -623,6 +623,7 @@ final class FancyHoverGrid {
 						'heading'     => __( 'Content source', 'balefire' ),
 						'param_name'  => 'source',
 						'std'         => 'manual',
+						'settings'    => ['default' => 'manual'],
 						'admin_label' => true,
 						'value'       => array(
 							__( 'Manual tiles', 'balefire' )     => 'manual',
@@ -637,6 +638,7 @@ final class FancyHoverGrid {
 						'heading'     => __( 'Post type', 'balefire' ),
 						'param_name'  => 'post_type',
 						'std'         => 'post',
+						'settings'    => ['default' => 'post'],
 						'admin_label' => true,
 						'value'       => $post_type_options,
 						'dependency'  => array(
@@ -649,6 +651,7 @@ final class FancyHoverGrid {
 						'heading'     => __( 'Taxonomy', 'balefire' ),
 						'param_name'  => 'taxonomy',
 						'std'         => 'category',
+						'settings'    => ['default' => 'category'],
 						'admin_label' => true,
 						'value'       => $taxonomy_options,
 						'description' => __( 'Each term becomes a tile. Image, title, and text come from the term\'s Relationship Info fields, falling back to the term name and description.', 'balefire' ),
@@ -662,6 +665,7 @@ final class FancyHoverGrid {
 						'heading'    => __( 'Order', 'balefire' ),
 						'param_name' => 'orderby',
 						'std'        => 'date_desc',
+						'settings'   => ['default' => 'date_desc'],
 						'value'      => array(
 							__( 'Newest first', 'balefire' ) => 'date_desc',
 							__( 'Oldest first', 'balefire' ) => 'date_asc',
@@ -731,6 +735,7 @@ final class FancyHoverGrid {
 						'heading'    => __( 'Aspect ratio', 'balefire' ),
 						'param_name' => 'aspect',
 						'std'        => 'portrait',
+						'settings'   => ['default' => 'portrait'],
 						'value'      => array(
 							__( 'Portrait (368:467)', 'balefire' ) => 'portrait',
 							__( 'Square (1:1)', 'balefire' )       => 'square',
@@ -746,6 +751,7 @@ final class FancyHoverGrid {
 						'heading'     => __( 'Columns', 'balefire' ),
 						'param_name'  => 'columns',
 						'std'         => '3',
+						'settings'    => ['default' => '3'],
 						'value'       => array(
 							__( '3 columns', 'balefire' ) => '3',
 							__( '2 columns', 'balefire' ) => '2',

@@ -80,6 +80,7 @@ final class RowWidth {
 				__( 'Custom…', 'balefire' )  => 'custom',
 			),
 			'std'         => '',
+			'settings'    => ['default' => ''],
 			'description' => __( 'BMA — Max content width for this row, centered with margin-inline auto.', 'balefire' ),
 			'weight'      => 10,
 		);

@@ -184,6 +184,7 @@ final class TitleIcon {
 							'H4' => 'h4',
 						),
 						'std'        => 'h2',
+						'settings'   => ['default' => 'h2'],
 					),
 					array(
 						'type'        => 'attach_image',
@@ -201,6 +202,7 @@ final class TitleIcon {
 							__( 'Right', 'balefire' )  => 'right',
 						),
 						'std'        => 'center',
+						'settings'   => ['default' => 'center'],
 					),
 					array(
 						'type'        => 'textfield',

@@ -144,6 +144,7 @@ final class SimpleCard {
 						'param_name' => 'columns',
 						'value'      => array( '3', '1', '2', '4' ),
 						'std'        => '3',
+						'settings'   => ['default' => '3'],
 					),
 					array(
 						'type'        => 'textfield',

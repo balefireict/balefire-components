@@ -58,6 +58,7 @@ vc_map(
                     __( 'Left', 'balefire-components' )   => 'left',
                 ],
                 'std'         => 'center',
+                'settings'    => ['default' => 'center'],
             ],
             [
                 'type'        => 'textfield',

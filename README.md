@@ -158,3 +158,13 @@ rsync-safe) before pushing.
    `composer.json` require (the wildcard path repo picks the package up
    automatically)
 6. Update the consumer theme's `app.css` import list
+
+## WPBakery param defaults (9.2 and later)
+
+WPBakery 9.2 deprecates a param's `'std'` key in favor of `'settings' => ['default' => ...]` and logs a notice per element when `WP_DEBUG` is on. Every param here carries both keys: WPBakery does not report a param that has both, and older WPBakery still reads `'std'`. Write new params the same way.
+
+`bin/wpbakery-std-default.php` adds the new key beside every `'std'` in the files you pass it, and is safe to run twice. Use it on a theme's own elements:
+
+```
+grep -rlE "'std'\s*=>" path/to/theme --include="*.php" | tr '\n' '\0' | xargs -0 php bin/wpbakery-std-default.php
+```

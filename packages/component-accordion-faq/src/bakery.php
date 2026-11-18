@@ -40,6 +40,7 @@ if ( ! function_exists( 'bma_accordion_faq_vc_map' ) ) {
 						'heading'    => __( 'Title', 'balefire-components' ),
 						'param_name' => 'title',
 						'std'        => 'Frequently Asked Questions',
+						'settings'   => ['default' => 'Frequently Asked Questions'],
 					),
 					array(
 						'type'       => 'textfield',

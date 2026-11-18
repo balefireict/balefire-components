@@ -53,6 +53,7 @@ vc_map(
                     __( '4', 'balefire-components' ) => '4',
                 ],
                 'std'        => '3',
+                'settings'   => ['default' => '3'],
             ],
             [
                 'type'       => 'el_id',

@@ -305,6 +305,7 @@ final class Image {
 						'param_name'  => 'size',
 						'value'       => $size_options,
 						'std'         => 'full',
+						'settings'    => ['default' => 'full'],
 						'description' => __( 'Registered thumbnail size to render.', 'balefire' ),
 					),
 
@@ -320,6 +321,7 @@ final class Image {
 							__( 'Default (no crop)', 'balefire' )          => 'default',
 						),
 						'std'        => 'object-cover',
+						'settings'   => ['default' => 'object-cover'],
 					),
 
 					array(
@@ -338,6 +340,7 @@ final class Image {
 							__( 'Bottom Right', 'balefire' ) => 'object-bottom-right',
 						),
 						'std'        => 'object-center',
+						'settings'   => ['default' => 'object-center'],
 					),
 
 					array(
@@ -355,6 +358,7 @@ final class Image {
 							__( 'None', 'balefire' )             => 'default',
 						),
 						'std'        => 'aspect-video',
+						'settings'   => ['default' => 'aspect-video'],
 					),
 
 					array(
@@ -363,6 +367,7 @@ final class Image {
 						'param_name' => 'rounded',
 						'value'      => array( __( 'Yes', 'balefire' ) => 'true' ),
 						'std'        => 'true',
+						'settings'   => ['default' => 'true'],
 					),
 
 					array(
@@ -371,6 +376,7 @@ final class Image {
 						'param_name' => 'link',
 						'value'      => array( __( 'Yes', 'balefire' ) => 'true' ),
 						'std'        => '',
+						'settings'   => ['default' => ''],
 					),
 
 					array(
@@ -392,6 +398,7 @@ final class Image {
 							__( 'New window', 'balefire' )  => '_blank',
 						),
 						'std'        => '',
+						'settings'   => ['default' => ''],
 						'dependency' => array(
 							'element' => 'link',
 							'value'   => array( 'true' ),
